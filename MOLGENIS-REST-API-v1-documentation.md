@@ -222,4 +222,5 @@ Content-Type: application/javascript
 ```
 ## FAQ
 > Can I perform cross-site requests to my MOLGENIS?
+
 At the moment we do not support JSONP or CORS so cross-site requests can not be performed.
