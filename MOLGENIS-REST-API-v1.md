@@ -95,7 +95,7 @@ Content-Type: application/javascript
 ```
 *Response*
 ```
-200 OK
+204 No Content
 ```
 
 #### Delete resource
@@ -109,6 +109,3 @@ DELETE http://your.molgenis.url/api/v1/dataset/3
 ```
 
 ## Authentication
-
-## Endpoints
-
