@@ -1,5 +1,5 @@
 # MOLGENIS REST API v1
-
+The MOLGENIS REST API allows you to retrieve and modify your data model entities and entity collections. The API supports all CRUD (create, read, update and delete) methods as well as resource collections paging & filtering and resource field expansion. At the moment of writing JSON and form data are supported as request content types and JSON is the only supported response content type.
 ## Quick Start
 Your MOLGENIS data model defines the resources and resource collections that can be accessed and modified. Lets assume that your data model contains the entities DataSet, Protocol and Feature. The REST API will consist of the following endpoints:
 
@@ -220,3 +220,6 @@ Content-Type: application/javascript
     }]
 }
 ```
+## FAQ
+> Can I perform cross-site requests to my MOLGENIS?
+At the moment we do not support JSONP or CORS so cross-site requests can not be performed.
