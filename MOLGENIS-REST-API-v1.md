@@ -162,6 +162,7 @@ Key | Type | Description
 *start* | int | Offset in resource collection
 *num* | int | Number of resources to retrieve starting at *start*
 *q* | list of molgenis query objects | Query to filter the resource collection list
+#### start and num
 *Request*
 ```
 GET http://your.molgenis.url/api/v1/dataset?start=1&num=1
@@ -186,4 +187,6 @@ GET http://your.molgenis.url/api/v1/dataset?start=1&num=1
     }]
 }
 ```
-*prevHref* is the location of the previous page of resources, *nextHref* is the location of the next page of resources. 
+*prevHref* is the location of the previous page of resources, *nextHref* is the location of the next page of resources.
+#### q
+todo
