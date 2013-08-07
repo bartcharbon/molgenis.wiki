@@ -60,6 +60,8 @@ GET http://your.molgenis.url/api/v1/dataset/1
     }
 }
 ```
+*href* is the location of this resource, *name* is a string value and *protocol* is the location of the entity that this dataset refers to.
+ 
 #### Create resource
 *Request*
 ```
@@ -109,4 +111,38 @@ DELETE http://your.molgenis.url/api/v1/dataset/3
 ```
 
 ## Authentication
-If your MOLGENIS requires authentication then you will have to log in using the GUI in your browser on http://your.molgenis.url/. At the moment it is not possible to authenticate using for example OAUTH.
+If your MOLGENIS requires authentication then you will have to log in using the GUI in your browser on http://your.molgenis.url/. At the moment it is not possible to authenticate using the API.
+
+## Advanced API usage
+### Options
+Key | Type | Description
+--- | --- | ---
+*expand* | Comma-separated string | Defines which fields in the API response to expand
+*_method* | HTTP method | Tunnel request through defined method over default API operation
+*Request*
+```
+GET http://your.molgenis.url/api/v1/dataset/1?expand=protocol
+```
+*Response*
+```javascript
+200 OK
+
+{
+    "href": "/api/v1/dataset/1",
+    "name": "my first data set",
+    "protocol": {
+        "href": "/api/v1/protocol/10",
+        "name": "protocol for dataset #1",
+        "features": {
+            "href":"/api/v1/protocol/37265/features"
+        }
+    }
+}
+```
+
+### Resource collection options
+Key | Type | Description
+--- | --- | ---
+*start* | int | Offset in resource collection
+*num* | int | Number of resources to retrieve starting at *start*
+
