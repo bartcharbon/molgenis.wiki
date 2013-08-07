@@ -174,7 +174,9 @@ GET http://your.molgenis.url/api/v1/dataset?start=1&num=1
     "href": "/api/v1/dataset",
     "start": 1,
     "num": 1,
-    "total": 2,
+    "total": 3,
+    "prevHref":"/api/v1/dataset?start=0&num=1"
+    "nextHref":"/api/v1/dataset?start=2&num=1"
     "items": [{
         "href": "/api/v1/dataset/2",
         "name": "my second data set",
@@ -184,3 +186,4 @@ GET http://your.molgenis.url/api/v1/dataset?start=1&num=1
     }]
 }
 ```
+*prevHref* is the location of the previous page of resources, *nextHref* is the location of the next page of resources. 
