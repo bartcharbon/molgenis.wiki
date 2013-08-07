@@ -161,7 +161,7 @@ Key | Type | Description
 --- | --- | ---
 *start* | int | Offset in resource collection
 *num* | int | Number of resources to retrieve starting at *start*
-*q* | list of molgenis query objects | Query to filter the resource collection list
+*q* | list of molgenis query rule objects | Query to filter the resource collection list
 #### start and num
 *Request*
 ```
@@ -189,4 +189,34 @@ GET http://your.molgenis.url/api/v1/dataset?start=1&num=1
 ```
 *prevHref* is the location of the previous page of resources, *nextHref* is the location of the next page of resources.
 #### q
-todo
+*Request*
+```
+POST http://your.molgenis.url/api/v1/dataset?_method=GET
+Content-Type: application/javascript
+
+{
+    "q": [{
+       "field": "name",
+       "operator": "EQUALS",
+       "value": "my first data set"
+    }]
+}
+```
+*Response*
+```javascript
+200 OK
+
+{
+    "href": "/api/v1/dataset",
+    "start": 0,
+    "num": 100,
+    "total": 1,
+    "items": [{
+        "href": "/api/v1/dataset/1",
+        "name": "my first data set",
+        "protocol": {
+            "href": "/api/v1/dataset/1/protocol"
+        }
+    }]
+}
+```
