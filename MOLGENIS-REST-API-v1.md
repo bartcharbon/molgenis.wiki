@@ -119,6 +119,7 @@ Key | Type | Description
 --- | --- | ---
 *expand* | Comma-separated string | Defines which fields in the API response to expand
 *_method* | HTTP method | Tunnel request through defined method over default API operation
+#### expand
 *Request*
 ```
 GET http://your.molgenis.url/api/v1/dataset/1?expand=protocol
@@ -139,10 +140,24 @@ GET http://your.molgenis.url/api/v1/dataset/1?expand=protocol
     }
 }
 ```
+#### _method
+Some browsers do not support operations such as PUT and DELETE. The *_method* parameter can be used to tunnel the request over a POST operation.
 
+*Request*
+```
+POST http://your.molgenis.url/api/v1/dataset/3?_method=PUT
+Content-Type: application/javascript
+
+{
+    "name": "renamed data set"
+}
+```
+*Response*
+```
+204 No Content
+```
 ### Resource collection options
 Key | Type | Description
 --- | --- | ---
 *start* | int | Offset in resource collection
 *num* | int | Number of resources to retrieve starting at *start*
-
