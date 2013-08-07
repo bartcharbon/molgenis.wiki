@@ -1,1 +1,0 @@
-[REST API v1 documentation](https://github.com/molgenis/molgenis/wiki/MOLGENIS-REST-API-v1)
