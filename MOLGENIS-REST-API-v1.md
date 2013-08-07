@@ -161,3 +161,26 @@ Key | Type | Description
 --- | --- | ---
 *start* | int | Offset in resource collection
 *num* | int | Number of resources to retrieve starting at *start*
+*q* | list of molgenis query objects | Query to filter the resource collection list
+*Request*
+```
+GET http://your.molgenis.url/api/v1/dataset?start=1&num=1
+```
+*Response*
+```javascript
+200 OK
+
+{
+    "href": "/api/v1/dataset",
+    "start": 1,
+    "num": 1,
+    "total": 2,
+    "items": [{
+        "href": "/api/v1/dataset/2",
+        "name": "my second data set",
+        "protocol": {
+            "href": "/api/v1/dataset/2/protocol"
+        }
+    }]
+}
+```
