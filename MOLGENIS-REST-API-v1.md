@@ -4,15 +4,20 @@
 Your MOLGENIS data model defines the resources and resource collections that can be accessed and modified. Lets assume that your data model contains the entities DataSet, Protocol and Feature. The REST API will consist of the following endpoints:
 
 ### Resource collections
+*Endpoints*
+* http://your.molgenis.url/api/v1/dataset
+* http://your.molgenis.url/api/v1/protocol
+* http://your.molgenis.url/api/v1/feature
+
+#### Retrieve resource collections
+*Request*
 ```
-http://<your molgenis URL>/api/v1/dataset
-http://<your molgenis URL>/api/v1/protocol
-http://<your molgenis URL>/api/v1/feature
+GET http://your.molgenis.url/api/v1/dataset 
 ```
-```
-GET http://<your molgenis URL>/api/v1/dataset 
-```
+*Response*
 ```javascript
+200 OK
+
 {
     "href": "/api/v1/dataset",
     "start": 0,
@@ -20,12 +25,12 @@ GET http://<your molgenis URL>/api/v1/dataset
     "total": 2,
     "items": [{
         "href": "/api/v1/dataset/1",
-        "name": "My first data set",
+        "name": "my first data set",
         "protocol": {
             "href": "/api/v1/dataset/1/protocol"
         },{
         "href": "/api/v1/dataset/2",
-        "name": "My second data set",
+        "name": "my second data set",
         "protocol": {
             "href": "/api/v1/dataset/2/protocol"
         }
@@ -33,12 +38,77 @@ GET http://<your molgenis URL>/api/v1/dataset
 }
 ```
 ### Resources
-http://<your molgenis URL>/api/v1/dataset/<entity id>
-http://<your molgenis URL>/api/v1/protocol/<entity id>
-http://<your molgenis URL>/api/v1/feature/<entity id>
+*Endpoints*
+* http://your.molgenis.url/api/v1/dataset/<entity id>
+* http://your.molgenis.url/api/v1/protocol/<entity id>
+* http://your.molgenis.url/api/v1/feature/<entity id>
+
+#### Retrieve resource
+*Request*
+```
+GET http://your.molgenis.url/api/v1/dataset/1
+```
+*Response*
+```javascript
+200 OK
+
+{
+    "href": "/api/v1/dataset/1",
+    "name": "my first data set",
+    "protocol": {
+        "href": "/api/v1/dataset/1/protocol"
+    }
+}
+```
+#### Create resource
+*Request*
+```
+POST http://your.molgenis.url/api/v1/dataset
+Content-Type: application/javascript
+
+{
+    "name": "my third data set",
+    "protocol": 10
+}
+```
+*Response*
+```javascript
+200 OK
+
+{
+    "href": "/api/v1/dataset/3",
+    "name": "my third data set",
+    "protocol": {
+        "href": "/api/v1/dataset/3/protocol"
+    }
+}
+```
+#### Update resource
+*Request*
+```
+PUT http://your.molgenis.url/api/v1/dataset/3
+Content-Type: application/javascript
+
+{
+    "name": "renamed data set"
+}
+```
+*Response*
+```
+200 OK
+```
+
+#### Delete resource
+*Request*
+```
+DELETE http://your.molgenis.url/api/v1/dataset/3
+```
+*Response*
+```
+204 No Content
+```
 
 ## Authentication
 
 ## Endpoints
-
 
