@@ -236,6 +236,10 @@ Content-Type: application/javascript
 
 At the moment we do not support JSONP or CORS so cross-site requests can not be performed.
 
-> How to resolve a 400 Bad Request error
+> How to resolve a 400 Bad Request error?
 
 Did you specify the Content-Type header if your body contains content?
+
+> What options exist to define query rules for resource collection requests?
+
+The query rules are serialized Java QueryRule objects, take a look at the source code of the QueryRule class to see what options are available.
