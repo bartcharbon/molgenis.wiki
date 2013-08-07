@@ -235,3 +235,7 @@ Content-Type: application/javascript
 > Can I perform cross-site requests to my MOLGENIS?
 
 At the moment we do not support JSONP or CORS so cross-site requests can not be performed.
+
+> How to resolve a 400 Bad Request error
+
+Did you specify the Content-Type header if your body contains content?
