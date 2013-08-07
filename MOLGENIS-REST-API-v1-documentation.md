@@ -113,6 +113,17 @@ DELETE http://your.molgenis.url/api/v1/dataset/3
 ## Authentication
 If your MOLGENIS requires authentication then you will have to log in using the GUI in your browser on http://your.molgenis.url/. At the moment it is not possible to authenticate using the API.
 
+## Response codes
+Code | Description
+--- | ---
+200 | Request ok, returned content in body
+201 | Resource succesfully created
+204 | Request ok
+400 | Your request was not valid
+401 | You are not authorized to perform this operation, did you authenticate?
+404 | Resource does not exist
+500 | Request ok but something went wrong on the server
+
 ## Advanced API usage
 ### Options
 Key | Type | Description
