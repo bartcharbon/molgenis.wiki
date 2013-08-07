@@ -4,10 +4,11 @@
 Your MOLGENIS data model defines the resources and resource collections that can be accessed and modified. Lets assume that your data model contains the entities DataSet, Protocol and Feature. The REST API will consist of the following endpoints:
 
 ### Resource collections
+```
 http://<your molgenis URL>/api/v1/dataset
 http://<your molgenis URL>/api/v1/protocol
 http://<your molgenis URL>/api/v1/feature
-
+```
 ```
 GET http://<your molgenis URL>/api/v1/dataset 
 ```
