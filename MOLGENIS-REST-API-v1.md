@@ -1,6 +1,6 @@
 # MOLGENIS REST API v1
 
-## REST API v1.1 Resources
+## Quick Start
 Your MOLGENIS data model defines the resources and resource collections that can be accessed and modified. Lets assume that your data model contains the entities DataSet, Protocol and Feature. The REST API will consist of the following endpoints:
 
 ### Resource collections
@@ -109,3 +109,4 @@ DELETE http://your.molgenis.url/api/v1/dataset/3
 ```
 
 ## Authentication
+If your MOLGENIS requires authentication then you will have to log in using the GUI in your browser on http://your.molgenis.url/. At the moment it is not possible to authenticate using for example OAUTH.
