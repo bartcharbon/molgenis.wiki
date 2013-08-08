@@ -66,7 +66,7 @@ GET http://your.molgenis.url/api/v1/dataset/1
 *Request*
 ```
 POST http://your.molgenis.url/api/v1/dataset
-Content-Type: application/javascript
+Content-Type: application/json
 
 {
     "name": "my third data set",
@@ -89,7 +89,7 @@ Content-Type: application/javascript
 *Request*
 ```
 PUT http://your.molgenis.url/api/v1/dataset/3
-Content-Type: application/javascript
+Content-Type: application/json
 
 {
     "name": "renamed data set"
@@ -157,7 +157,7 @@ Some browsers do not support operations such as PUT and DELETE. The *_method* pa
 *Request*
 ```
 POST http://your.molgenis.url/api/v1/dataset/3?_method=PUT
-Content-Type: application/javascript
+Content-Type: application/json
 
 {
     "name": "renamed data set"
@@ -203,7 +203,7 @@ GET http://your.molgenis.url/api/v1/dataset?start=1&num=1
 *Request*
 ```
 POST http://your.molgenis.url/api/v1/dataset?_method=GET
-Content-Type: application/javascript
+Content-Type: application/json
 
 {
     "q": [{
