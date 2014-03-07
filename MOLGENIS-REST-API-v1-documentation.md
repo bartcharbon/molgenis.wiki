@@ -171,7 +171,7 @@ Code | Description
 Key | Type | Description
 --- | --- | ---
 *attributes* | Comma-separated string | Defines which fields in the API response to select
-*expand* | Comma-separated string | Defines which fields in the API response to expand
+*expand* | Comma-separated string | Defines which fields in the API response to (partially) expand
 *_method* | HTTP method | Tunnel request through defined method over default API operation
 #### attributes
 *Request*
@@ -206,6 +206,24 @@ GET http://your.molgenis.url/api/v1/dataset/1?expand=protocol
         "features": {
             "href":"/api/v1/protocol/37265/features"
         }
+    }
+}
+```
+#### partial expand
+*Request*
+```
+GET http://your.molgenis.url/api/v1/dataset/1?expand=protocol[name]
+```
+*Response*
+```javascript
+200 OK
+
+{
+    "href": "/api/v1/dataset/1",
+    "name": "my first data set",
+    "protocol": {
+        "href": "/api/v1/protocol/10",
+        "name": "protocol for dataset #1"
     }
 }
 ```
