@@ -170,8 +170,24 @@ Code | Description
 ### Options
 Key | Type | Description
 --- | --- | ---
+*attributes* | Comma-separated string | Defines which fields in the API response to select
 *expand* | Comma-separated string | Defines which fields in the API response to expand
 *_method* | HTTP method | Tunnel request through defined method over default API operation
+#### attributes
+*Request*
+```
+GET http://your.molgenis.url/api/v1/dataset/1?attributes=identifier,name
+```
+*Response*
+```javascript
+200 OK
+
+{
+    "href": "/api/v1/DataSet/1",
+    "Identifier": "celiacsprue",
+    "Name": "Celiac Sprue"
+}
+```
 #### expand
 *Request*
 ```
