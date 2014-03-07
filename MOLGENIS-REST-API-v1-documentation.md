@@ -37,6 +37,48 @@ GET http://your.molgenis.url/api/v1/dataset
     }]
 }
 ```
+### Resource meta data
+*Endpoints*
+* http://your.molgenis.url/api/v1/dataset/meta
+* http://your.molgenis.url/api/v1/protocol/meta
+* http://your.molgenis.url/api/v1/feature/meta
+
+#### Retrieve resource meta data
+*Request*
+```
+GET http://your.molgenis.url/api/v1/dataset/meta
+```
+*Response*
+```javascript
+200 OK
+
+{
+    "href": "/api/v1/DataSet/meta",
+    "name": "DataSet",
+    "label": "",
+    "attributes": {
+        "Identifier": {
+            "href": "/api/v1/DataSet/meta/Identifier"
+        },
+        "Name": {
+            "href": "/api/v1/DataSet/meta/Name"
+        },
+        "description": {
+            "href": "/api/v1/DataSet/meta/description"
+        },
+        "ProtocolUsed": {
+            "href": "/api/v1/DataSet/meta/ProtocolUsed"
+        },
+        "startTime": {
+            "href": "/api/v1/DataSet/meta/startTime"
+        },
+        "endTime": {
+            "href": "/api/v1/DataSet/meta/endTime"
+        }
+    },
+    "labelAttribute": "Identifier"
+}
+```
 ### Resources
 *Endpoints*
 * http://your.molgenis.url/api/v1/dataset/<entity id>
