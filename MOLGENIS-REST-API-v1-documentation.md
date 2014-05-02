@@ -153,7 +153,48 @@ DELETE http://your.molgenis.url/api/v1/dataset/3
 ```
 
 ## Authentication
-If your MOLGENIS requires authentication then you will have to log in using the GUI in your browser on http://your.molgenis.url/. At the moment it is not possible to authenticate using the API.
+#### Login
+*Request*
+```
+POST http://your.molgenis.url/api/v1/login
+Content-Type: application/json
+
+{
+    "username": "your username",
+    "password": "your password"
+}
+```
+*Response*
+```
+200 OK
+{
+    "token": "4296ef4fd9324360aa5c-bf8a849003da",
+    "username": "admin",
+    "firstname": "John",
+    "lastname": "Doe"
+}
+
+OR
+401 Unauthorized
+```
+
+The token can be used as authentication token in subsequent api calls. The token must be added to the http header:
+```
+x-molgenis-token: 4296ef4fd9324360aa5c-bf8a849003da
+```
+
+#### Lougout
+*Request*
+```
+GET http://your.molgenis.url/api/v1/logout
+
+header:
+x-molgenis-token: 4296ef4fd9324360aa5c-bf8a849003da
+```
+*Response*
+```
+200 OK
+```
 
 ## Response codes
 Code | Description
