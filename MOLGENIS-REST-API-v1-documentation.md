@@ -214,7 +214,7 @@ Key | Type | Description
 *attributes* | Comma-separated string | Defines which fields in the API response to select
 *expand* | Comma-separated string | Defines which fields in the API response to (partially) expand
 *_method* | HTTP method | Tunnel request through defined method over default API operation
-*callback | string | Callback function name used as JSON padding to allow cross domain requests
+*callback* | string | Callback function name used as JSON padding to allow cross domain requests
 #### attributes
 *Request*
 ```
