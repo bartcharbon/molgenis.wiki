@@ -183,7 +183,7 @@ The token can be used as authentication token in subsequent api calls. The token
 x-molgenis-token: 4296ef4fd9324360aa5c-bf8a849003da
 ```
 
-#### Lougout
+#### Logout
 *Request*
 ```
 GET http://your.molgenis.url/api/v1/logout
@@ -214,6 +214,7 @@ Key | Type | Description
 *attributes* | Comma-separated string | Defines which fields in the API response to select
 *expand* | Comma-separated string | Defines which fields in the API response to (partially) expand
 *_method* | HTTP method | Tunnel request through defined method over default API operation
+*callback | string | Callback function name used as JSON padding to allow cross domain requests
 #### attributes
 *Request*
 ```
@@ -284,6 +285,25 @@ Content-Type: application/json
 ```
 204 No Content
 ```
+
+#### callback
+*Request*
+```
+GET http://your.molgenis.url/api/v1/dataset/1?callback=myfunction
+```
+*Response*
+```javascript
+200 OK
+myfunction(
+{
+    "href": "/api/v1/dataset/1",
+    "name": "my first data set",
+    "protocol": {
+        "href": "/api/v1/dataset/1/protocol"
+    }
+}
+)
+```
 ### Resource collection options
 Key | Type | Description
 --- | --- | ---
@@ -349,10 +369,6 @@ Content-Type: application/json
 }
 ```
 ## FAQ
-> Can I perform cross-site requests to my MOLGENIS?
-
-At the moment we do not support JSONP or CORS so cross-site requests can not be performed.
-
 > How to resolve a 400 Bad Request error?
 
 Did you specify the Content-Type header if your body contains content?
