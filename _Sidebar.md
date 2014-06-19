@@ -20,7 +20,7 @@
     * [[Adding a Repository]]
     * [[Adding an Importer]]
   * User interfaces
-    * [[Adding UI module]]
+    * [[Adding a UI module]]
     * [[Adding an 'app']]
   * Advanced topics
     * [[Creating a new repository]]
