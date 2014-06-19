@@ -3,6 +3,7 @@
 * Getting started
   * [[Quick start]]
 * Upload
+  * [[Using the upload wizard]]
   * [[EMX Upload Format]]
   * [[OMX Upload Format]]
 * APIs
