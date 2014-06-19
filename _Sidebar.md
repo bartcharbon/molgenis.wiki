@@ -1,18 +1,19 @@
 ### Navigation
 
-* Getting started
+* **Using MOLGENIS**
+  * Upload
+    * [[Using the upload wizard]]
+    * [[EMX Upload Format]]
+    * [[OMX Upload Format]]
+  * Explore
+    * [[Using data explorer]]
+    * [[Using annotators]]
+  * APIs
+    * [[REST API v1]]
+    * [[R-project API v1]]
+
+* **For developers**
   * [[Quick start]]
-* Upload
-  * [[Using the upload wizard]]
-  * [[EMX Upload Format]]
-  * [[OMX Upload Format]]
-* Explore
-  * [[Using data explorer]]
-  * [[Using annotators]]
-* APIs
-  * [[REST API v1]]
-  * [[R-project API v1]]
-* For developers
   * Data API
     * [[Using the Data API]]
     * [[Generating JPA classes]]
