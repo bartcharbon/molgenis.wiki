@@ -9,3 +9,5 @@
 * APIs
   * [[REST API v1]]
   * [[R-project API v1]]
+* Generating code
+  * [[molgenis.xml]]
