@@ -17,7 +17,7 @@
     * [[Using the Data API]]
     * [[Generating JPA classes]]
     * [[molgenis.xml]]
-    * [[Adding Repository]]
+    * [[Adding a Repository]]
     * [[Adding an Importer]]
   * User interfaces
     * [[Adding UI module]]
