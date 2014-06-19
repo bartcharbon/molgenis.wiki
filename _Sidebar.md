@@ -16,12 +16,13 @@
   * [[Quick start]]
   * Data API
     * [[Using the Data API]]
-    * [[Generating JPA classes]]
-    * [[molgenis.xml]]
     * [[Adding a Repository]]
     * [[Adding an Importer]]
   * User interfaces
     * [[Adding a UI module]]
     * [[Adding an 'app']]
+  * Code generation
+    * [[Generating JPA classes]]
+    * [[molgenis.xml]]
   * Advanced topics
     * [[Creating a new repository]]
