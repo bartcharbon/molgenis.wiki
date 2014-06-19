@@ -1,8 +1,6 @@
-# MOLGENIS upload format
-
 ## Introduction
 
-MOLGENIS comes with a flexible spreadsheet format to model any tabular data set that can be uploaded directly using Excel or a zipfile containing tab-delimited *.txt files. The power comes from the meta data sections 'attributes' and 'entities' to define a custom data structure. 
+Historically MOLGENIS has used OMX however some users found it to complicated. Therefore we now have a new 'EMX' (entity model extensible) format: a flexible spreadsheet format to model any tabular data set that can be uploaded directly using Excel or a zipfile containing tab-delimited *.txt files. The power comes from the meta data sections 'attributes' and 'entities' to define a custom data structure. 
 
 This document describes how the format works based on an example: 
 
