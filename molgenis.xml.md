@@ -1,6 +1,5 @@
-####Table of contents
+MOLGENIS comes with an XML format that you can use to auto-generate building blocks. Below the format is detailed.
 
-* [Introduction](#introduction)
 * [Database XML](#db_xml)
   * [`<molgenis>`](#db_molgenis)
   * [`<module>`](#db_module)
@@ -12,12 +11,6 @@
   * [`<menu>`](#ui_menu)
   * [`<form>`](#ui_form)
   * [`<plugin>`](#ui_plugin)
-
-<a name="introduction"/>
-# Introduction
-This document is a hands-on guide for MOLGENIS application development.
-
-MOLGENIS is a software generator + framework to generate rich database software to your specifications, including web user interfaces to manage and query your data, various database back ends to store your data, and programmatic interfaces to the R language and web services. You tell MOLGENIS what to generate using an data model and user interface model described in XML; at the push of a button MOLGENIS translates this model into SQL, Java and R program files. Also documentation is generated. While the standard generated MOLGENIS is sufficient for most data management needs, MOLGENIS also allows you to build on top and add your own handwritten software components that build on the auto-generated software. 
 
 <a name="db_xml"/>
 
