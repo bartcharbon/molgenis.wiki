@@ -14,10 +14,10 @@
     * [[Using the Data API]]
     * [[Generating JPA classes]]
     * [[molgenis.xml]]
-    * [[Creating a new Repository module]]
-    * [[Creating a new Importer module]]
+    * [[Adding Repository]]
+    * [[Adding an Importer]]
   * User interfaces
-    * [[Creating a new UI module]]
-    * [[Creating a new 'app']]
+    * [[Adding UI module]]
+    * [[Adding an 'app']]
   * Advanced topics
-    * [[Creating a new repository extending molgenis/molgenis]]
+    * [[Creating a new repository]]
