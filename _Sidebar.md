@@ -8,7 +8,7 @@
   * Explore
     * [[Using data explorer]]
     * [[Using annotators]]
-  * APIs
+  * Scriptable APIs
     * [[REST API v1]]
     * [[R-project API v1]]
 
