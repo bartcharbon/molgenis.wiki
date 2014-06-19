@@ -6,6 +6,9 @@
   * [[Using the upload wizard]]
   * [[EMX Upload Format]]
   * [[OMX Upload Format]]
+* Explore
+  * [[Using data explorer]]
+  * [[Using annotators]]
 * APIs
   * [[REST API v1]]
   * [[R-project API v1]]
