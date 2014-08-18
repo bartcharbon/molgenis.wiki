@@ -31,4 +31,4 @@ The HTML you specify in the template will be shown in a modal dialog, so you'll 
     </div>
 
 The model will contain a variable named `entity` which you can use to customise the contents of your template.
-For example, to display an attribute's value, use `${entity.getString("<the attribute name>")}`.
+For example, to display the value of one of the entity's attributes value, use `${entity.getString("<the attribute name>")}`.
