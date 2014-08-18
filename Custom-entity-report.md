@@ -2,12 +2,12 @@
 You can enable the display of entity reports in the data explorer by setting the runtime property `plugin.dataexplorer.rowClickable` to `true`.
 
 ## Freemarker Template
-You can customize this entity report for specific entities by adding a Freemarker Template with the entity's name.
+You can customize this entity report for specific entities by adding a Freemarker Template with the entity's name. You'll need write permission for the entity Freemarker Template to do this. 
 
 1. In the top menu, go to Entities, Freemarker Template.
 2. Push the plus icon.
 3. The Name is `view-specific-<the entity name>.ftl`. So for an entity named `ASE`, the Freemarker Template containing the entity report should be named `view-specific-ASE.ftl`
-4. The Value is the contents of the report, written as a [Freemarker](http://freemarker.org/) Template.
+4. The Value is a [Freemarker](http://freemarker.org/) Template specifying the contents of the report.
 
 The HTML you specify in the template will be shown in a modal dialog, so you'll usually want to add a header, a body, and a footer:
 
