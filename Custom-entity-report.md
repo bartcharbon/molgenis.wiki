@@ -6,7 +6,7 @@ You can customize this entity report for specific entities by adding a Freemarke
 
 1. In the top menu, go to Entities, Freemarker Template.
 2. Push the plus icon.
-3. The Name is `view-specific-<the entity name>.ftl`. So for an entity named `ASE`, specify `view-specific-ASE.ftl`
+3. The Name is `view-specific-<the entity name>.ftl`. So for an entity named `ASE`, the Freemarker Template containing the entity report should be named `view-specific-ASE.ftl`
 4. The Value is the contents of the report, written as a [Freemarker](http://freemarker.org/) Template.
 
 ### Freemarker Template
@@ -31,4 +31,6 @@ The HTML you specify in the template will be shown in a modal dialog, so you'll 
     </div>
 
 The model will contain a variable named `entity` which you can use to customise the contents of your template.
-For example, to display the value of one of the entity's attributes value, use `${entity.getString("<the attribute name>")}`.
+To display the value of one of the entity's attributes value, use `${entity.getString("<the attribute name>")}`.
+To make a conditional check on the actual value of an attribute, use `<#if entity.get("P_Value") == 0>...</#if>`.
+You can follow references to other entities: `<#list entity.getEntities("Genes") as gene>...</#list>`
