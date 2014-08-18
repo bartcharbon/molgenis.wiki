@@ -43,7 +43,7 @@ The model will contain a variable named `entity` which you can use to customise 
 You can show the genome browser, zoomed in on this specific entity.
 
 In the body add a placeholder div for the genome browser:
-    <div id="modalGenomeBrowser"></div>
+    `<div id="modalGenomeBrowser"></div>`
 
 At the bottom of the template, add script tags to instantiate the genome browser:
     <script>
