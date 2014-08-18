@@ -11,6 +11,8 @@
   * Scriptable APIs
     * [[REST API v1]]
     * [[R-project API v1]]
+  * Customization
+    * [[Custom entity report]]
 
 * **For developers**
   * [[Quick start]]
