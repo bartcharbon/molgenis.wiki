@@ -4,25 +4,28 @@ You can customize this report for specific entities by adding a Freemarker Templ
 
 1. In the top menu, go to Entities, Freemarker Template.
 2. Push the plus icon.
-3. The Name is **view-specific-_&lt;the entity name&gt;_.ftl** so for an entity named `ASE`, specify `view-specific-ASE.ftl`
-4. The Value is a [Freemarker](http://freemarker.org/) Template. The model will contain a variable named `entity` which you can use to customise the contents of your template.
+3. The Name is `view-specific-<the entity name>.ftl`. So for an entity named `ASE`, specify `view-specific-ASE.ftl`
+4. The Value is a [Freemarker](http://freemarker.org/) Template.
 
-The html you specify will be shown as a modal dialog, so you'll generally want to add a header, a body, and a footer:
+The HTML you specify will be shown in a modal dialog, so you'll usually want to add a header, a body, and a footer:
 
 <!-- language: lang-html -->
 
     <#-- modal header -->			
     <div class="modal-header">
 	<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-	<h4 class="modal-title"><#-- Custom title goes here --></h4>
+	<h4 class="modal-title"><#-- Custom entity report title goes here --></h4>
     </div>
 
     <#-- modal body -->
     <div class="modal-body">
-        <#-- Specific report contents go here -->
+        <#-- Custom entity report contents go here -->
     </div>
 	
     <#-- modal footer -->
     <div class="modal-footer">
 	<button type="button" class="btn btn-default" data-dismiss="modal">close</button>
     </div>
+
+The model will contain a variable named `entity` which you can use to customise the contents of your template.
+For example, to display an attribute's value, use `${entity.getString("<the attribute name>")}`.
