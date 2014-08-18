@@ -30,7 +30,7 @@ The HTML you specify in the template will be shown in a modal dialog, so you'll 
 ```
 
 ### Entity details
-The model will contain a variable named `entity` of type which you can use to customise the contents of your template.
+The model will contain a variable named `entity` of type [`org.molgenis.data.Entity`](https://github.com/molgenis/molgenis/blob/master/molgenis-data/src/main/java/org/molgenis/data/Entity.java) which you can use to customise the contents of your template.
 
 * To display the value of one of the entity's attributes value, use `${entity.getString("<the attribute name>")}`.
 * To make a conditional check on the actual value of an attribute, use `<#if entity.get("P_Value") == 0>...</#if>`.
