@@ -46,16 +46,18 @@ In the body add a placeholder div for the genome browser:
     `<div id="modalGenomeBrowser"></div>`
 
 At the bottom of the template, add script tags to instantiate the genome browser:
+
     <script>
-	molgenis.dataexplorer.data.createGenomeBrowser({
-		pageName: 'modalGenomeBrowser', 
-		noPersist: true, chr: ${entity.getString("Chr")}, 
-		viewStart: ${entity.getString("Pos")} - 10000, 
-		viewEnd: ${entity.getString("Pos")} + 10000,
-		disableDefaultFeaturePopup: true
-	});
-	
-	setTimeout(function(){
-		$('.modal-body').animate({scrollTop:0},0);
-	}, 10);
+        molgenis.dataexplorer.data.createGenomeBrowser({
+            pageName: 'modalGenomeBrowser', 
+            noPersist: true, 
+            chr: ${entity.getString("Chr")}, 
+            viewStart: ${entity.getString("Pos")} - 10000, 
+            viewEnd: ${entity.getString("Pos")} + 10000,
+            disableDefaultFeaturePopup: true
+        });
+        
+        setTimeout(function(){
+            $('.modal-body').animate({scrollTop:0},0);
+        }, 10);
     </script>
