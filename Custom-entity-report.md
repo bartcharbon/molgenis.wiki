@@ -11,23 +11,23 @@ You can customize this entity report for specific entities by adding a Freemarke
 
 The HTML you specify in the template will be shown in a modal dialog, so you'll usually want to add a header, a body, and a footer:
 
-<!-- language: lang-html -->
+```html
+<#-- modal header -->			
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title"><#-- Custom entity report title goes here --></h4>
+</div>
 
-    <#-- modal header -->			
-    <div class="modal-header">
-	<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-	<h4 class="modal-title"><#-- Custom entity report title goes here --></h4>
-    </div>
-
-    <#-- modal body -->
-    <div class="modal-body">
-        <#-- Custom entity report contents go here -->
-    </div>
+<#-- modal body -->
+<div class="modal-body">
+    <#-- Custom entity report contents go here -->
+</div>
 	
-    <#-- modal footer -->
-    <div class="modal-footer">
-	<button type="button" class="btn btn-default" data-dismiss="modal">close</button>
-    </div>
+<#-- modal footer -->
+<div class="modal-footer">
+    <button type="button" class="btn btn-default" data-dismiss="modal">close</button>
+</div>
+```
 
 ### Entity details
 The model will contain a variable named `entity` which you can use to customise the contents of your template.
@@ -47,17 +47,19 @@ In the body, add a placeholder div for the genome browser:
 
 At the bottom of the template, add script tags to instantiate the genome browser:
 
-    <script>
-        molgenis.dataexplorer.data.createGenomeBrowser({
-            pageName: 'modalGenomeBrowser', 
-            noPersist: true, 
-            chr: ${entity.getString("Chr")}, 
-            viewStart: ${entity.getString("Pos")} - 10000, 
-            viewEnd: ${entity.getString("Pos")} + 10000,
-            disableDefaultFeaturePopup: true
-        });
-        
-        setTimeout(function(){
-            $('.modal-body').animate({scrollTop:0},0);
-        }, 10);
-    </script>
+```javascript
+<script>
+    molgenis.dataexplorer.data.createGenomeBrowser({
+        pageName: 'modalGenomeBrowser', 
+        noPersist: true, 
+        chr: ${entity.getString("Chr")}, 
+        viewStart: ${entity.getString("Pos")} - 10000, 
+        viewEnd: ${entity.getString("Pos")} + 10000,
+        disableDefaultFeaturePopup: true
+    });
+    
+    setTimeout(function(){
+        $('.modal-body').animate({scrollTop:0},0);
+    }, 10);
+</script>
+```
