@@ -34,7 +34,7 @@ The model will contain a variable named `entity` which you can use to customise 
 
 * To display the value of one of the entity's attributes value, use `${entity.getString("<the attribute name>")}`.
 * To make a conditional check on the actual value of an attribute, use `<#if entity.get("P_Value") == 0>...</#if>`.
-* You can follow references to other entities: `<#list entity.getEntities("Genes") as gene>...</#list>`
+* You can follow references to other entities: `<#list entity.getEntities("Genes") as gene>...</#list>` will iterate over all Genes. In between the list tags, the gene gets added as a variable `gene` which you can access the same way as you access the variable `entity`.
 * To open a page at a button click, use the `data-href` attribute to specify the href: `<button type="button" class="btn" data-href='<the link>'>Button label</button>`.
 * These are just examples, many powerful constructs are possible.
 
