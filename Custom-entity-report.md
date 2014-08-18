@@ -1,7 +1,7 @@
 # Entity report
 You can enable the display of entity reports in the data explorer by setting the runtime property `plugin.dataexplorer.rowClickable` to `true`.
 
-## Customize
+## Freemarker Template
 You can customize this entity report for specific entities by adding a Freemarker Template with the entity's name.
 
 1. In the top menu, go to Entities, Freemarker Template.
@@ -9,7 +9,6 @@ You can customize this entity report for specific entities by adding a Freemarke
 3. The Name is `view-specific-<the entity name>.ftl`. So for an entity named `ASE`, the Freemarker Template containing the entity report should be named `view-specific-ASE.ftl`
 4. The Value is the contents of the report, written as a [Freemarker](http://freemarker.org/) Template.
 
-### Freemarker Template
 The HTML you specify in the template will be shown in a modal dialog, so you'll usually want to add a header, a body, and a footer:
 
 <!-- language: lang-html -->
@@ -30,8 +29,33 @@ The HTML you specify in the template will be shown in a modal dialog, so you'll 
 	<button type="button" class="btn btn-default" data-dismiss="modal">close</button>
     </div>
 
+### Entity details
 The model will contain a variable named `entity` which you can use to customise the contents of your template.
 
 * To display the value of one of the entity's attributes value, use `${entity.getString("<the attribute name>")}`.
 * To make a conditional check on the actual value of an attribute, use `<#if entity.get("P_Value") == 0>...</#if>`.
 * You can follow references to other entities: `<#list entity.getEntities("Genes") as gene>...</#list>`
+* To open a page at a button click, use the `data-href` attribute to specify the href: `<button type="button" class="btn" data-href='<the link>'>Button label</button>`.
+* These are just examples, many powerful constructs are possible.
+
+### Genome browser
+
+You can show the genome browser, zoomed in on this specific entity.
+
+In the body add a placeholder div for the genome browser:
+    <div id="modalGenomeBrowser"></div>
+
+At the bottom of the template, add script tags to instantiate the genome browser:
+    <script>
+	molgenis.dataexplorer.data.createGenomeBrowser({
+		pageName: 'modalGenomeBrowser', 
+		noPersist: true, chr: ${entity.getString("Chr")}, 
+		viewStart: ${entity.getString("Pos")} - 10000, 
+		viewEnd: ${entity.getString("Pos")} + 10000,
+		disableDefaultFeaturePopup: true
+	});
+	
+	setTimeout(function(){
+		$('.modal-body').animate({scrollTop:0},0);
+	}, 10);
+    </script>
