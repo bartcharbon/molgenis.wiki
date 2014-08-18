@@ -31,6 +31,7 @@ The HTML you specify in the template will be shown in a modal dialog, so you'll 
     </div>
 
 The model will contain a variable named `entity` which you can use to customise the contents of your template.
-To display the value of one of the entity's attributes value, use `${entity.getString("<the attribute name>")}`.
-To make a conditional check on the actual value of an attribute, use `<#if entity.get("P_Value") == 0>...</#if>`.
-You can follow references to other entities: `<#list entity.getEntities("Genes") as gene>...</#list>`
+
+* To display the value of one of the entity's attributes value, use `${entity.getString("<the attribute name>")}`.
+* To make a conditional check on the actual value of an attribute, use `<#if entity.get("P_Value") == 0>...</#if>`.
+* You can follow references to other entities: `<#list entity.getEntities("Genes") as gene>...</#list>`
