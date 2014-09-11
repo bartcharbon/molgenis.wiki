@@ -6,7 +6,7 @@ By default, the entity report will be generated using the generic template [`vie
 
 1. In the top menu, go to Entities, Freemarker Template.
 2. Push the plus icon.
-3. The Name is `view-entityreport-specific-<the entity name>.ftl`. So for an entity named `ASE`, the Freemarker Template containing the entity report should be named `view-specific-ASE.ftl`
+3. The Name is `view-entityreport-specific-<the entity name>.ftl`. So for an entity named `ASE`, the Freemarker Template containing the entity report should be named `view-entityreport-specific-ASE.ftl`
 4. The Value is a [Freemarker](http://freemarker.org/) Template specifying the contents of the report.
 
 The HTML you specify in the template will be shown in a modal dialog, so you'll usually want to add a header, a body, and a footer:
