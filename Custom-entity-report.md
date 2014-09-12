@@ -2,7 +2,7 @@
 You can enable the display of entity reports in the data explorer by setting the runtime property `plugin.dataexplorer.rowClickable` to `true`.
 
 ## Freemarker Template
-By default, the entity report will be generated using the generic template [`view-entityreport.ftl`](https://github.com/molgenis/molgenis/blob/master/molgenis-omx-dataexplorer/src/main/resources/templates/view-entityreport.ftl). You can customize this entity report for specific entities by adding Freemarker Templates for those entity. You'll need write permission for the entity Freemarker Template to do this. 
+By default, the entity report will be generated using the generic template [`view-entityreport-generic-default.ftl`](https://github.com/molgenis/molgenis/blob/master/molgenis-omx-dataexplorer/src/main/resources/templates/view-entityreport-generic-default.ftl). You can customize this entity report for specific entities by adding Freemarker Templates for those entity. You'll need write permission for the entity Freemarker Template to do this. 
 
 1. In the top menu, go to Entities, Freemarker Template.
 2. Push the plus icon.
