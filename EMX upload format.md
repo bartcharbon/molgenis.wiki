@@ -82,11 +82,14 @@ Optional columns (can be omitted):
 * nillable : whether the column may be left empty. Default: false
 * idAttribute : whether this field is the unique key for the entity. Default: false
 * description : free text documentation describing the attribute
-* unit : definition of the unit of this attribute. E.g. 'cm' [discussion: should be linked to valueset?]
 * rangeMin : used to set range in case of int attributes
 * rangeMax : used to set range in case of int attributes
 * auto: boolean true/false to indicate automatic value. When type=date then this will be date of today. When type=int then the SQL result will be auto_increment
-
+* lookupAttribute : true/false to indicate that the attribute should appear in the xref/mref search dropdown in the dataexplorer
+* label : optional human readable name of the attribute
+* aggregateable : true/false to indicate if the user can use this atrribute in an aggregate query
+* labelAttribute : true/false to indicate that the value of this attribute should be used as label for the entity (in the dataexplorer when used in xref/mref)
+* readOnly true/false to indicate a readOnly attribute
 ### 'Entities' sheet (optional)
 In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity' or use object oriented data modeling concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance).
 
