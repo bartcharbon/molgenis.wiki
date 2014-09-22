@@ -90,6 +90,7 @@ Optional columns (can be omitted):
 * aggregateable : true/false to indicate if the user can use this atrribute in an aggregate query
 * labelAttribute : true/false to indicate that the value of this attribute should be used as label for the entity (in the dataexplorer when used in xref/mref)
 * readOnly true/false to indicate a readOnly attribute
+
 ### 'Entities' sheet (optional)
 In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity' or use object oriented data modeling concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance).
 
