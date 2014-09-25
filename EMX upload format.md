@@ -84,7 +84,6 @@ Optional columns (can be omitted):
 * description : free text documentation describing the attribute
 * rangeMin : used to set range in case of int attributes
 * rangeMax : used to set range in case of int attributes
-* auto: boolean true/false to indicate automatic value. When type=date then this will be date of today. When type=int then the SQL result will be auto_increment
 * lookupAttribute : true/false to indicate that the attribute should appear in the xref/mref search dropdown in the dataexplorer
 * label : optional human readable name of the attribute
 * aggregateable : true/false to indicate if the user can use this atrribute in an aggregate query
