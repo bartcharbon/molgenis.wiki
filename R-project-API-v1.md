@@ -22,15 +22,15 @@ molgenis.logout()
 ```
 
 ## Methods
-### ```molgenis.login(username,password)```
+#### ```molgenis.login(username,password)```
 Login to the MOLGENIS REST API
 
 <br />
-### ```molgenis.logout()```
+#### ```molgenis.logout()```
 Logout from the MOLGENIS REST API and destroy the session.
 
 <br />
-### ```molgenis.get (entity, q = NULL, start = 0, num = 1000, attributes = NULL)```
+#### ```molgenis.get (entity, q = NULL, start = 0, num = 1000, attributes = NULL)```
 
 Retrieves entities and returns the result in a dataframe.
 
@@ -70,7 +70,7 @@ molgenis.get("celiacsprue", q = "(celiac_weight>=80;celiac_height<180),(celiac_g
 ```
 
 <br />
-### ```molgenis.add(entity, ...)```
+#### ```molgenis.add(entity, ...)```
 Creates an new entity and returns the id.
 
 Parameter|Description|Required
@@ -84,7 +84,7 @@ entity| The entity name of the entity to create|yes
 id <- molgenis.add(entity = "Person", firstName = "Piet", lastName = "Paulusma")
 ```
 
-### ```molgenis.addAll(entity, rows)```
+#### ```molgenis.addAll(entity, rows)```
 Creates an new entity and returns the id.
 
 Parameter|Description|Required
@@ -103,7 +103,7 @@ molgenis.updateAll("Person", df)
 ```
 
 <br />
-### ```molgenis.update(entity, id, ...)```
+#### ```molgenis.update(entity, id, ...)```
 Updates un existing entity
 
 Parameter|Description|Required
@@ -119,7 +119,7 @@ molgenis.update(entity = "Person", id = 8, firstName = "Pietje", lastName = "Pau
 ```
 
 <br />
-### ```molgenis.delete(entity, id)```
+#### ```molgenis.delete(entity, id)```
 Deletes an entity.
 
 Parameter|Description|Required
@@ -134,7 +134,7 @@ molgenis.delete(entity = "Person", id = 8)
 ```
 
 <br />
-### ```molgenis.getEntityMetaData(entity)```
+#### ```molgenis.getEntityMetaData(entity)```
 Gets the entity metadata as list.
 
 **Example**
@@ -145,7 +145,7 @@ meta$label
 ```
 
 <br />
-### ```molgenis.getAttributeMetaData(entity, attribute)```
+#### ```molgenis.getAttributeMetaData(entity, attribute)```
 Gets attribute metadata as list.
 
 Parameter|Description|Required
