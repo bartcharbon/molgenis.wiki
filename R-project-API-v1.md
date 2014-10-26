@@ -3,7 +3,7 @@ The MOLGENIS R API client allows you to retrieve, create, update and delete enti
 Just add ```source("http://your.molgenis.url/molgenis.R")``` at the top of your script and you can connect to a MOLGENIS server. Typically the first thing you do is login and the last thing is logout.
   
 
-**Firts example**
+**First example**
 
 ```
 source("http://localhost:8080/molgenis.R")
@@ -34,12 +34,12 @@ Logout from the MOLGENIS REST API and destroy the session.
 
 Retrieves entities and returns the result in a dataframe.
 
-Parameter | Description        				          | Required | Default
-----------|-----------------------------------------|--------------  
-`entity`	  | The entity name    				          | yes      |
-`q`		  | Query string in rsql/fiql format (see below)    | No       | NULL
-`start`	  | The index of the thirst row to return    | No       | 0
-`num`		  | The maximum number of rows to return (max 100000)| No       | 1000
+Parameter   | Description                                       | Required | Default
+------------|---------------------------------------------------|----------|--------
+`entity`    | The entity name                                   | yes      |
+`q`         | Query string in rsql/fiql format (see below)      | No       | NULL
+`start`	    | The index of the thirst row to return             | No       | 0
+`num`       | The maximum number of rows to return (max 100000) | No       | 1000
 `attributes`| Vector of attributenames(columns) to return       | No       | All attributes
 
 
