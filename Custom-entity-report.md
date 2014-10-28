@@ -57,8 +57,7 @@ At the bottom of the template, add script tags to instantiate the genome browser
         noPersist: true, 
         chr: ${entity.getString("Chr")}, 
         viewStart: ${entity.getString("Pos")} - 10000, 
-        viewEnd: ${entity.getString("Pos")} + 10000,
-        disableDefaultFeaturePopup: true
+        viewEnd: ${entity.getString("Pos")} + 10000
     });
     
     setTimeout(function(){
