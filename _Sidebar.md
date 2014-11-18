@@ -4,7 +4,6 @@
   * Upload
     * [[Using the upload wizard]]
     * [[EMX Upload Format]]
-    * [[OMX Upload Format]]
   * Explore
     * [[Using data explorer]]
     * [[Using annotators]]
