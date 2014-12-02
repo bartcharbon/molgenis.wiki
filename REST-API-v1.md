@@ -38,6 +38,8 @@ GET http://your.molgenis.url/api/v1/dataset
 }
 ```
 ### Resource meta data
+Assuming that you have entities 'datasets', 'protocol' and 'features' then you can retrieve the metadata as follows:
+
 *Endpoints*
 * http://your.molgenis.url/api/v1/dataset/meta
 * http://your.molgenis.url/api/v1/protocol/meta
