@@ -38,12 +38,16 @@ Notes: birthplace refers to elements in the cityName values in the cities table.
 
 Note: users looks exactly like person, except it has two columns more (userName, active).
 
-## Example meta data
+## Meta data
 
-Using the Meta Data capabilities you can define your data structures. This section is optional (either because somebody else has already uploaded the meta data OR because you want MOLGENIS to guess the data structure for you).
+Using the Meta Data capabilities you can define your data structures. This section is optional, e.g. because somebody else has already uploaded the meta data/
+
+The core section is the 'attributes' sheet that describes the smallest atomic data elements of the data structure. Per attribute you can define name, type and a series of additional constraints. Attributes are grouped into 'entities' which can be thought of as data tables. When defining your own meta data the 'attributes' section is required.
+
+Optionally, additional meta-data can be provided. The section on 'entities' enables the description and tagging of the data tables, although in more advanced models they can also be (object oriented) data classes, categorical/ontological value sets, or even more abstract entities. The section on 'packages' enables grouping of entities into '(sub)packages' which depending on the context can relate to organisation (e.g. EBI), standardization body (e.g. MIABIS), or data organisation (e.g. investigations, studies, assays).
 
 ### 'Attributes' sheet
-The attributes sheet is used to define the elements of the data sheets. The example below defines a simple data structure with entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'.
+The attributes sheet is used to define the data elements. The example below defines a simple data structure with entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'.
 
 | entity  | attribute   | dataType | nillable | refEntity | idAttribute | description             |
 |---------|-------------|----------|----------|-----------|-------------|-------------------------|
@@ -56,7 +60,6 @@ The attributes sheet is used to define the elements of the data sheets. The exam
 | persons | birthplace  | xref     | TRUE     | city      |             |  place of birth         |
 | users   | username    |          |          |           | TRUE        |  unique login name      |
 | users   | active      | bool     | TRUE     |           |             |  whether user is active |
-
 
 ### 'Attributes' options
 Required columns:
@@ -91,32 +94,54 @@ Optional columns (can be omitted):
 * readOnly true/false to indicate a readOnly attribute
 
 ### 'Entities' sheet (optional)
-In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity' or use object oriented data modeling concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance).
+In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity' that the attributes are part of, or even use more advanced data modelling concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance). Optionally, you can group your entities using 'packages'. For example:
 
 
-| entity | extends | abstract | description                                                       |
-|--------|---------|----------|-------------------------------------------------------------------|
-| users  | persons |          | users extends persons, meaning it 'inherits' attribute definition |
-
+| entity  | package | extends | abstract | description                                                       |
+|---------|---------|---------|----------|-------------------------------------------------------------------|
+| person  | people  |         | true     | person defines general attributes like firstName, lastName        |
+| user    | people  | person  |          | users extends persons, meaning it 'inherits' attribute definition |
+| patient | people  | person  |          | patient extends person, adding patientNumber                      |
 
 ### Entities options
 Required columns:
 
-* entity : unique name of the entity
+* entity : unique name of the entity. If packages are provided, name must be unique within a package.
 
 Optional columns:
 
 * extends : reference to another entity that is extended
+* package : name of the group this entity is part of
 * abstract : indicate if data can be provided for this entity (abstract entities are only used for data modeling purposes but cannot accept data)
 * description : free text description of the entity
 
-## Advanced topics
+### 'packages' sheet
+When data structures become larger, or when many data tables are loaded then MOLGENIS provides mechanisms to group your (meta)data using the packages concept. The packages sheet enables addition of meta-data describing the packages. For example:
 
-MOLGENIS has special recognition for the following entities (and extensions thereof).
+| name   | description                                                   | parent | tags     |
+|--------|---------------------------------------------------------------|--------|----------|
+| root   | my main package                                               |        |          |
+| people | sub package holding entities to describe all kinds of persons | root   | homepage |
 
-TODO: categorical data. Currently solved via xref.
-TODO: ontology data. Currently solved via xref.
-TODO: genome position data. Currently defined by hand
+### Packages Options
+Required columns:
+
+* name : unique name of the package. If parent package is provided the name is unique within the parent.
+
+Optional columns:
+* description : free text description of the package
+* parent : use when packages is a sub-package of another package
+* tags : mechanism to add flexible meta data such as ontology references, hyperlinks
+
+### 'tags' sheet (BETA)
+Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. Below example on how this could be defined:
+
+| identifier | objectIRI               | label                            | relationLabel | codeSystem | relationIRI |
+|------------|-------------------------|----------------------------------|---------------|------------|------------|
+| homepage   | http://www.molgenis.org | http://www.molgenis.org          | homepage      | local      |  |
+
+
+
 
 ## Wish list
 
