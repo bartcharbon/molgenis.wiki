@@ -40,14 +40,14 @@ Note: users looks exactly like person, except it has two columns more (userName,
 
 ## Meta data
 
-Using the Meta Data capabilities you can define your data structures. This section is optional, e.g. because somebody else has already uploaded the meta data/
+Using the Meta Data capabilities you can define your data structures. This section is optional, e.g. because somebody else has already uploaded the meta data.
 
 The core section is the 'attributes' sheet that describes the smallest atomic data elements of the data structure. Per attribute you can define name, type and a series of additional constraints. Attributes are grouped into 'entities' which can be thought of as data tables. When defining your own meta data the 'attributes' section is required.
 
-Optionally, additional meta-data can be provided. The section on 'entities' enables the description and tagging of the data tables, although in more advanced models they can also be (object oriented) data classes, categorical/ontological value sets, or even more abstract entities. The section on 'packages' enables grouping of entities into '(sub)packages' which depending on the context can relate to organisation (e.g. EBI), standardization body (e.g. MIABIS), or data organisation (e.g. investigations, studies, assays).
+Optionally, additional meta-data can be provided. The section on 'entities' enables the description and tagging of the data tables, although in more advanced models they can also be (object oriented) data classes, categorical/ontological value sets, or even more abstract entities. The section on 'packages' enables grouping of entities into '(sub)packages' which depending on the context can relate to organisation (e.g. EBI), standardization body (e.g. MIABIS), or data organisation (e.g. investigations, studies, assays). And finally, the section on 'tags' enables definition of simple text tags, ontology references up to full RDF triples.
 
 ### 'Attributes' sheet
-The attributes sheet is used to define the data elements. The example below defines a simple data structure with entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'.
+The attributes sheet is used to define the data elements per data entity. The example below defines a simple data structure with entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'.
 
 | entity  | attribute   | dataType | nillable | refEntity | idAttribute | description             |
 |---------|-------------|----------|----------|-----------|-------------|-------------------------|
@@ -64,7 +64,7 @@ The attributes sheet is used to define the data elements. The example below defi
 ### 'Attributes' options
 Required columns:
 
-* entity : unique name of the entity.
+* entity : name of the entity this attribute is part of
 * attribute : name of attribute, unique per entity
 
 Optional columns (can be omitted):
@@ -92,6 +92,7 @@ Optional columns (can be omitted):
 * aggregateable : true/false to indicate if the user can use this atrribute in an aggregate query
 * labelAttribute : true/false to indicate that the value of this attribute should be used as label for the entity (in the dataexplorer when used in xref/mref)
 * readOnly true/false to indicate a readOnly attribute
+* tags : ability to tag the data referring to the tags sections, described below
 
 ### 'Entities' sheet (optional)
 In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity' that the attributes are part of, or even use more advanced data modelling concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance). Optionally, you can group your entities using 'packages'. For example:
@@ -114,9 +115,10 @@ Optional columns:
 * package : name of the group this entity is part of
 * abstract : indicate if data can be provided for this entity (abstract entities are only used for data modeling purposes but cannot accept data)
 * description : free text description of the entity
+* tags : ability to tag the data referring to the tags sections, described below
 
 ### 'Packages' sheet
-When data structures become larger, or when many data tables are loaded then MOLGENIS provides mechanisms to group your (meta)data using the packages concept. The packages sheet enables addition of meta-data describing the packages. For example:
+When data structures become larger, or when many data tables are loaded then the package mechanism enables to group your (meta)data. The packages sheet enables addition of meta-data describing the packages. For example:
 
 | name   | description                                                   | parent | tags     |
 |--------|---------------------------------------------------------------|--------|----------|
@@ -134,18 +136,19 @@ Optional columns:
 * tags : mechanism to add flexible meta data such as ontology references, hyperlinks
 
 ### 'Tags' sheet (BETA)
-Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. Below example on how this could be defined:
+Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. For example:
 
-| identifier | objectIRI               | label                            | relationLabel | codeSystem | relationIRI |
-|------------|-------------------------|----------------------------------|---------------|------------|------------|
-| homepage   | http://www.molgenis.org | http://www.molgenis.org          | homepage      | local      |            |
-
+| identifier | label                   | objectIRI               | relationLabel          | codeSystem | relationIRI |
+|------------|-------------------------|-------------------------|------------------------|------------|-------------|
+| like       | like                    |                         |                        |            |             |
+| homepage   | http://www.molgenis.org | http://www.molgenis.org | homepage               |            |             |
+| docs       | http://some.url         | http://www.molgenis.org | Documentation and Help | EDAM       | http://edamontology.org/topic_3061 |
 
 ### 'Tags' options
 
 Required columns:
 * identifier : unique name of this tag, such that it can be referenced
-* label : the human readable label of the tag
+* label : the human readable label of the tag (e.g. the 'like' tag as shown above).
 
 Optional columns:
 * objectIRI: url to the value object (will become an hyperlink in the user interface)
