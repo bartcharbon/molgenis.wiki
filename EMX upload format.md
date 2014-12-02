@@ -103,7 +103,7 @@ In most cases the 'attributes' sheet is all you need. However, in some cases you
 | user    | people  | person  |          | users extends persons, meaning it 'inherits' attribute definition |
 | patient | people  | person  |          | patient extends person, adding patientNumber                      |
 
-### Entities options
+### 'Entities' options
 Required columns:
 
 * entity : unique name of the entity. If packages are provided, name must be unique within a package.
@@ -115,7 +115,7 @@ Optional columns:
 * abstract : indicate if data can be provided for this entity (abstract entities are only used for data modeling purposes but cannot accept data)
 * description : free text description of the entity
 
-### 'packages' sheet
+### 'Packages' sheet
 When data structures become larger, or when many data tables are loaded then MOLGENIS provides mechanisms to group your (meta)data using the packages concept. The packages sheet enables addition of meta-data describing the packages. For example:
 
 | name   | description                                                   | parent | tags     |
@@ -123,7 +123,7 @@ When data structures become larger, or when many data tables are loaded then MOL
 | root   | my main package                                               |        |          |
 | people | sub package holding entities to describe all kinds of persons | root   | homepage |
 
-### Packages Options
+### 'Packages' Options
 Required columns:
 
 * name : unique name of the package. If parent package is provided the name is unique within the parent.
@@ -133,15 +133,25 @@ Optional columns:
 * parent : use when packages is a sub-package of another package
 * tags : mechanism to add flexible meta data such as ontology references, hyperlinks
 
-### 'tags' sheet (BETA)
+### 'Tags' sheet (BETA)
 Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. Below example on how this could be defined:
 
 | identifier | objectIRI               | label                            | relationLabel | codeSystem | relationIRI |
 |------------|-------------------------|----------------------------------|---------------|------------|------------|
-| homepage   | http://www.molgenis.org | http://www.molgenis.org          | homepage      | local      |  |
+| homepage   | http://www.molgenis.org | http://www.molgenis.org          | homepage      | local      |            |
 
 
+### 'Tags' options
 
+Required columns:
+* identifier : unique name of this tag, such that it can be referenced
+* label : the human readable label of the tag
+
+Optional columns:
+* objectIRI: url to the value object (will become an hyperlink in the user interface)
+* relationLabel: human readible label of the relation, e.g. 'Documentation and Help'
+* relationIRI: url to the relation definition, e.g. http://edamontology.org/topic_3061
+* codeSystem: name of the code system used, e.g. EDAM
 
 ## Wish list
 
@@ -154,4 +164,3 @@ Change or change documentation:
   * code, label, ismissing, description, ontology
   * use decorator to automatically produce identifier (optional)
 * validation rules
-
