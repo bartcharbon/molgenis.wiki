@@ -42,7 +42,7 @@ Parameter   | Description                                       | Required | Def
 `num`       | The maximum number of rows to return (max 100000) | No       | 1000
 `attributes`| Vector of attributenames(columns) to return       | No       | All attributes
 `sortColumn`| attributeName of the column to sort on            | No       | NULL
-`sortOrder` | order to sort, 'ASC' of 'DESC'                    | No       | NULL
+`sortOrder` | sort order, 'ASC' of 'DESC'                       | No       | NULL
 
 
 **Supported RSQL/FIQL query operators (see [https://github.com/jirutka/rsql-parser](https://github.com/jirutka/rsql-parser))**
