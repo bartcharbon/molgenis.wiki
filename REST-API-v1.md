@@ -37,6 +37,15 @@ GET http://your.molgenis.url/api/v1/dataset
     }]
 }
 ```
+#### Delete resource collections
+*Request*
+```
+DELETE http://your.molgenis.url/api/v1/dataset 
+```
+*Response*
+```javascript
+204 No Content
+```
 ### Resource meta data
 Assuming that you have entities 'datasets', 'protocol' and 'features' then you can retrieve the metadata as follows:
 
@@ -80,6 +89,17 @@ GET http://your.molgenis.url/api/v1/dataset/meta
     },
     "labelAttribute": "Identifier"
 }
+```
+#### Delete resource meta data
+Deletes resource meta data and all data associated with this resource.
+
+*Request*
+```
+DELETE http://your.molgenis.url/api/v1/dataset/meta
+```
+*Response*
+```javascript
+204 No Content
 ```
 ### Resources
 *Endpoints*
