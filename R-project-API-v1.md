@@ -39,7 +39,7 @@ Parameter   | Description                                       | Required | Def
 `entity`    | The entity name                                   | yes      |
 `q`         | Query string in rsql/fiql format (see below)      | No       | NULL
 `start`	    | The index of the thirst row to return             | No       | 0
-`num`       | The maximum number of rows to return (max 100000) | No       | 1000
+`num`       | The maximum number of rows to return (max 10000) | No       | 1000
 `attributes`| Vector of attributenames(columns) to return       | No       | All attributes
 `sortColumn`| attributeName of the column to sort on            | No       | NULL
 `sortOrder` | sort order, 'ASC' of 'DESC'                       | No       | NULL
