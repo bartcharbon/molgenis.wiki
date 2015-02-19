@@ -1,13 +1,32 @@
 ## Introduction
 
-Historically MOLGENIS has used OMX however some users found it to complicated. Therefore we now have a new 'EMX' (entity model extensible) format: a flexible spreadsheet format to model any tabular data set that can be uploaded directly using Excel or a zipfile containing tab-delimited *.txt files. The power comes from the meta data sections 'attributes' and 'entities' to define a custom data structure. 
+EMX is a flexible spreadsheet format to easily upload any tabular data using an Excel with data sheets or a zipfile of tab-delimited *.txt files. 
 
-This document describes how the format works based on an example: 
+This works because you can tell MOLGENIS the structure of your data sheet/tab files i.e., the 'data model'. (Or you can ask your local IT guru to do it for you). Once you did that you can upload data files that follow that model. 
 
-## Example data
+For example, if you want to upload an Excel with sheet 'persons' such as [download Excel or zipfile]:
 
-For example, lets assume we want to upload the following data into MOLGENIS using either Excel (with sheets named 'cities', 'persons', 'users') or a zipped bundle of tab-delimited files (with files cities.txt, persons.txt, users.txt):
+| displayName | firstName | lastName | birthdate  | birthplace |
+|-------------|-----------|----------|------------|------------|
+| john doe    | john      | doe      | 1976-13-03 | new york   |
+| jane doe    | jane      | doe      |            | metropolis |
+| pape doe    | papa      | doe      |            | new york   |
 
+Then you must provide a model of your 'persons' via Excel with sheet named 'attributes':
+
+| entity  | attribute   | dataType | description             |
+|---------|-------------|----------|-------------------------|
+| persons | displayName |          | name                    |
+| person  | firstName   |          | first name              |
+| persons | lastName    |          | family name             |
+| persons | birthdate   | date     | day of birth            |
+| persons | birthplace  |          | place of birth          |
+
+You can first upload the 'model' and then the 'data'. Or you can put the both into one file and upload in one go. What you prefer :-)
+
+## Realistic example
+
+Lets assume we want to upload the following data into MOLGENIS:
 
 ### Cities
 
@@ -26,9 +45,7 @@ For example, lets assume we want to upload the following data into MOLGENIS usin
 
 Notes: birthplace refers to elements in the cityName values in the cities table. children contains comma seperated values refering to other person instances via displayName (trailing spaces will be removed).
 
-
 ### Users
-
 
 | userName | active | displayName | firstName | lastName | birthdate  | birthplace | children           |
 |----------|--------|-------------|-----------|----------|------------|------------|--------------------|
@@ -38,16 +55,12 @@ Notes: birthplace refers to elements in the cityName values in the cities table.
 
 Note: users looks exactly like person, except it has two columns more (userName, active).
 
-## Meta data
+## Model of the example
 
-Using the Meta Data capabilities you can define your data structures. This section is optional, e.g. because somebody else has already uploaded the meta data.
+Minimally, you need to provide the 'attributes' of your model. Optionally, you can also add metadata on the 'entities' (i.e. classes, tables) and 'packages' (i.e. groups of entities).
 
-The core section is the 'attributes' sheet that describes the smallest atomic data elements of the data structure. Per attribute you can define name, type and a series of additional constraints. Attributes are grouped into 'entities' which can be thought of as data tables. When defining your own meta data the 'attributes' section is required.
-
-Optionally, additional meta-data can be provided. The section on 'entities' enables the description and tagging of the data tables, although in more advanced models they can also be (object oriented) data classes, categorical/ontological value sets, or even more abstract entities. The section on 'packages' enables grouping of entities into '(sub)packages' which depending on the context can relate to organisation (e.g. EBI), standardization body (e.g. MIABIS), or data organisation (e.g. investigations, studies, assays). And finally, the section on 'tags' enables definition of simple text tags, ontology references up to full RDF triples.
-
-### 'Attributes' sheet
-The attributes sheet is used to define the data elements per data entity. The example below defines a simple data structure with entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'.
+### 'Attributes' sheet (required)
+The attributes sheet is used to define the data elements per data entity. The example below defines the model for entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'.
 
 | entity  | attribute   | dataType | nillable | refEntity | idAttribute | description             |
 |---------|-------------|----------|----------|-----------|-------------|-------------------------|
@@ -95,7 +108,7 @@ Optional columns (can be omitted):
 * tags : ability to tag the data referring to the tags sections, described below
 
 ### 'Entities' sheet (optional)
-In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity' that the attributes are part of, or even use more advanced data modelling concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance). Optionally, you can group your entities using 'packages'. For example:
+In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity', or use more advanced concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance). Optionally, you can group your entities using 'packages'. For example:
 
 
 | entity  | package | extends | abstract | description                                                       |
