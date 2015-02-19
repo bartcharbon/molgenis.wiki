@@ -1,10 +1,10 @@
 ## Introduction
 
-EMX is a flexible spreadsheet format to easily upload any tabular data using an Excel with data sheets or a zipfile of tab-delimited *.txt files. 
+EMX (entity model extensible) is a flexible spreadsheet format to easily upload any tabular data using an Excel with data sheets or a zipfile of tab-delimited *.txt files. 
 
 This works because you can tell MOLGENIS the structure of your data sheet/tab files i.e., the 'data model'. (Or you can ask your local IT guru to do it for you). Once you did that you can upload data files that follow that model. 
 
-For example, if you want to upload an Excel with sheet 'persons' such as [download Excel or zipfile]:
+For example, if you want to upload an Excel with sheet 'persons':
 
 | displayName | firstName | lastName | birthdate  | birthplace |
 |-------------|-----------|----------|------------|------------|
@@ -22,7 +22,7 @@ Then you must provide a model of your 'persons' via Excel with sheet named 'attr
 | persons | birthdate   | date     | day of birth            |
 | persons | birthplace  |          | place of birth          |
 
-You can first upload the 'model' and then the 'data'. Or you can put the both into one file and upload in one go. What you prefer :-)
+You can first upload the 'model' and then the 'data'. Or you can put the both into one file and upload in one go. What you prefer :-) [todo: provide example files for download]
 
 ## Realistic example
 
