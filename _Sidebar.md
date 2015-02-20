@@ -3,7 +3,7 @@
 * **Using MOLGENIS**
   * Upload
     * [[Using the upload wizard]]
-    * [[EMX Upload Format]]
+    * [[EMX upload Format]]
   * Explore
     * [[Using data explorer]]
     * [[Using annotators]]
