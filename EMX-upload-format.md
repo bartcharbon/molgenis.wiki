@@ -25,7 +25,7 @@ Then you must provide a model of your 'persons' via Excel with sheet named 'attr
 
 You can first upload the 'model' and then the 'data'. Or you can put the both into one file and upload in one go. What you prefer :-) [todo: provide example files for download]
 
-## Realistic example
+## Advanced example
 
 Lets assume we want to upload the following data into MOLGENIS:
 
@@ -36,61 +36,62 @@ Cities:
 | new york   |
 | metropolis |
 
-Persons:
+Patients:
 
-| displayName | firstName | lastName | birthdate  | birthplace | children           |
-|-------------|-----------|----------|------------|------------|--------------------|
-| john doe    | john      | doe      | 1976-13-03 | new york   |                    |
-| jane doe    | jane      | doe      |            | metropolis |                    |
-| pape doe    | papa      | doe      |            | new york   | john doe, jane doe |
+| displayName | firstName | lastName | birthdate  | birthplace | children           | disease |
+|-------------|-----------|----------|------------|------------|--------------------|---------|
+| john doe    | john      | doe      | 1976-13-03 | new york   |                    | none    |
+| jane doe    | jane      | doe      |            | metropolis |                    | none    |
+| pape doe    | papa      | doe      |            | new york   | john doe, jane doe | cardio  |
 
 Notes: birthplace refers to elements in the cityName values in the cities table. children contains comma seperated values refering to other person instances via displayName (trailing spaces will be removed).
 
 Users:
 
-| userName | active | displayName | firstName | lastName | birthdate  | birthplace | children           |
-|----------|--------|-------------|-----------|----------|------------|------------|--------------------|
-| jdoe     | TRUE   | john doe    | john      | doe      | 1976-13-03 | new york   |                    |
-| jdoe2    |        | jane doe    | jane      | doe      |            | metropolis |                    |
-| pdoe     |        | papa doe    | papa      | doe      |            | new york   | john doe, jane doe |
+| userName | active | displayName | firstName | lastName |
+|----------|--------|-------------|-----------|----------|
+| jdoe     | TRUE   | john doe    | john      | doe      |
+| jdoe2    |        | jane doe    | jane      | doe      |
+| pdoe     |        | papa doe    | papa      | doe      |
 
-Note: users looks exactly like person, except it has two columns more (userName, active).
+Note: users looks similar patients, i.e. they are also persons having 'displayName', 'firstName', and 'lastName'. 
 
 ## Model of the example
 
 Minimally, you need to provide the 'attributes' of your model (i.e., columns, properties). Optionally, you can also add metadata on entities (i.e., classes, tables), and packages (i.e, models and submodels)
 
 ### 'Attributes' sheet (required)
-The example below defines the model for entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'. This will be defined via the 'entities' sheet.
+The example below defines the model for entities 'city', 'patient' and 'user'. Note that 'user' had some attributes shared with 'patients' so we will use 'object orientation' to say that both 'user' and 'patient' are a special kind of 'person'. This will be defined using the 'extends' relation in the 'entities' sheet below.
 
-| entity  | attribute   | dataType | nillable | refEntity | idAttribute | description             |
-|---------|-------------|----------|----------|-----------|-------------|-------------------------|
-| cities  | cityName    |          |          |           | TRUE        |  unique city name       |
-| persons | displayName |          |          |           | TRUE        |  unique name            |
-| person  | firstName   |          |          |           |             |  first name             |
-| persons | lastName    |          |          |           |             |  family name            |
-| persons | birthdate   | date     | TRUE     |           |             |  day of birth           |
-| persons | children    | mref     | TRUE     | person    |             |  parent-child relation  |
-| persons | birthplace  | xref     | TRUE     | city      |             |  place of birth         |
-| users   | username    |          |          |           | TRUE        |  unique login name      |
-| users   | active      | bool     | TRUE     |           |             |  whether user is active |
+| entity   | attribute   | dataType | nillable | refEntity | idAttribute | description             |
+|----------|-------------|----------|----------|-----------|-------------|-------------------------|
+| cities   | cityName    |          |          |           | TRUE        |  unique city name       |
+| persons  | displayName |          |          |           | TRUE        |  unique name            |
+| persons  | firstName   |          |          |           |             |  first name             |
+| persons  | lastName    |          |          |           |             |  family name            |
+| patients | birthdate   | date     | TRUE     |           |             |  day of birth           |
+| patients | children    | mref     | TRUE     | person    |             |  parent-child relation  |
+| patients | birthplace  | xref     | TRUE     | city      |             |  place of birth         |
+| patients | disease     |          |          |           |             |  disese description     |
+| users    | username    |          |          |           | TRUE        |  unique login name      |
+| users    | active      | bool     | TRUE     |           |             |  whether user is active |
 
 ### 'Entities' sheet (optional)
-In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity'. Here we wanted to show use of 'abstract' (for interfaces) and 'extends' (for inheritance):
+In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity'. Here we wanted to show use of 'abstract' (i.e., interfaces) to create model class 'persons' and 'extends' (i.e., subclass, inheritance) to define that 'user' and 'patient' have the same attributes as 'persons'. Also we wanted to group all in a package called 'hospital'.
 
-| entity  | package | extends | abstract | description                                                       |
-|---------|---------|---------|----------|-------------------------------------------------------------------|
-| person  | people  |         | true     | person defines general attributes like firstName, lastName        |
-| user    | people  | person  |          | users extends persons, meaning it 'inherits' attribute definition |
-| patient | people  | person  |          | patient extends person, adding patientNumber                      |
+| entity   | package   | extends | abstract | description                                                       |
+|----------|-----------|---------|----------|-------------------------------------------------------------------|
+| persons  | hospital  |         | true     | person defines general attributes like firstName, lastName        |
+| users    | hospital  | persons |          | users extends persons, meaning it 'inherits' attribute definition |
+| patients | hospital  | persons |          | patient extends person, adding patientNumber                      |
 
 ### 'Packages' sheet
-When data structures become larger, or when many data tables are loaded then the package mechanism enables to group your (meta)data. The packages sheet enables addition of meta-data describing the packages. For example:
+When data structures become larger, or when many data tables are loaded then the package mechanism enables to group your (meta)data. The packages sheet enables addition of meta-data describing the packages. In addition you can use 'tags' to add custom properties beyond what EMX provides. For example:
 
-| name   | description                                                   | parent | tags     |
-|--------|---------------------------------------------------------------|--------|----------|
-| root   | my main package                                               |        |          |
-| people | sub package holding entities to describe all kinds of persons | root   | homepage |
+| name     | description                                                   | parent | tags     |
+|----------|---------------------------------------------------------------|--------|----------|
+| root     | my main package                                               |        |          |
+| hospital | sub package holding entities to describe all kinds of persons | root   | homepage |
 
 ### 'Tags' sheet (BETA)
 Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. For example:
