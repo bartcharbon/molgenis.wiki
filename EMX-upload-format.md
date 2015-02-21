@@ -2,10 +2,10 @@
 
 EMX (entity model extensible) is a flexible spreadsheet format to easily upload any tabular data using an Excel with data sheets or a zipfile of tab-delimited *.txt files. 
 
-This works because you can tell MOLGENIS the structure of your data sheet/tab files i.e., the 'data model'. (Or you can ask your local IT guru to do it for you). Once you did that you can upload data files that follow that model. 
+This works because you can tell MOLGENIS the structure of your data sheets or *.txt files. You can upload this 'data model' via special sheet named 'attributes' (required). You can upload the model separately or simply add them in the same file as your data sheets.
 
 ## Minimal example
-For example, if you want to upload an Excel with sheet 'persons':
+For example, if you want to upload an Excel with sheet 'patients':
 
 | displayName | firstName | lastName | birthdate  | birthplace |
 |-------------|-----------|----------|------------|------------|
@@ -15,13 +15,13 @@ For example, if you want to upload an Excel with sheet 'persons':
 
 Then you must provide a model of your 'persons' via Excel with sheet named 'attributes':
 
-| entity  | attribute   | dataType | description             |
-|---------|-------------|----------|-------------------------|
-| persons | displayName |          | name                    |
-| person  | firstName   |          | first name              |
-| persons | lastName    |          | family name             |
-| persons | birthdate   | date     | day of birth            |
-| persons | birthplace  |          | place of birth          |
+| entity   | attribute   | dataType | description             |
+|----------|-------------|----------|-------------------------|
+| patients | displayName |          | name                    |
+| patients | firstName   |          | first name              |
+| patients | lastName    |          | family name             |
+| patients | birthdate   | date     | day of birth            |
+| patients | birthplace  |          | place of birth          |
 
 You can first upload the 'model' and then the 'data'. Or you can put the both into one file and upload in one go. What you prefer :-) [todo: provide example files for download]
 
@@ -44,7 +44,7 @@ Patients:
 | jane doe    | jane      | doe      |            | metropolis |                    | none    |
 | pape doe    | papa      | doe      |            | new york   | john doe, jane doe | cardio  |
 
-Notes: birthplace refers to elements in the cityName values in the cities table. children contains comma seperated values refering to other person instances via displayName (trailing spaces will be removed).
+Notes: birthplace refers to elements in the cityName values in the cities table. children contains comma seperated values refering to another patient via displayName (trailing spaces will be removed).
 
 Users:
 
@@ -54,7 +54,7 @@ Users:
 | jdoe2    |        | jane doe    | jane      | doe      |
 | pdoe     |        | papa doe    | papa      | doe      |
 
-Note: users looks similar patients, i.e. they are also persons having 'displayName', 'firstName', and 'lastName'. 
+Note: users looks similar patients, i.e. they are also persons having 'displayName', 'firstName', and 'lastName'. We will use this in the model below. 
 
 ## Model of the example
 
@@ -102,7 +102,9 @@ Optionally, additional information can be provided beyond the standard meta data
 | homepage   | http://www.molgenis.org | http://www.molgenis.org | homepage               |            |             |
 | docs       | http://some.url         | http://www.molgenis.org | Documentation and Help | EDAM       | http://edamontology.org/topic_3061 |
 
-## EMX reference documentation
+## EMX model reference documentation
+
+Minimally, you need to provide the 'attributes' of your model (i.e., columns, properties). Optionally, you can also add metadata on entities (i.e., classes, tables), and packages (i.e, models and submodels)
 
 ### 'Attributes'
 
@@ -182,4 +184,3 @@ Change or change documentation:
   * code, label, ismissing, description, ontology
   * use decorator to automatically produce identifier (optional)
 * validation rules
-
