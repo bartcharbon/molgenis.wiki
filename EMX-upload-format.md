@@ -55,9 +55,9 @@ Notes: birthplace refers to elements in the cityName values in the cities table.
 
 Note: users looks exactly like person, except it has two columns more (userName, active).
 
-## Model of the example
+## Realistic model example. 
 
-Minimally, you need to provide the 'attributes' of your model. Optionally, you can also add metadata on the 'entities' (i.e. classes, tables) and 'packages' (i.e. groups of entities).
+Minimally, you need to provide the 'attributes' of your model (i.e., columns, properties). Optionally, you can also add metadata on entities (i.e., classes, tables), and packages (i.e, models and submodels)
 
 ### 'Attributes' sheet (required)
 The attributes sheet is used to define the data elements per data entity. The example below defines the model for entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'.
@@ -74,9 +74,53 @@ The attributes sheet is used to define the data elements per data entity. The ex
 | users   | username    |          |          |           | TRUE        |  unique login name      |
 | users   | active      | bool     | TRUE     |           |             |  whether user is active |
 
-### 'Attributes' options
-Required columns:
 
+
+### 'Entities' sheet (optional)
+In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity', or use more advanced concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance). Optionally, you can group your entities using 'packages'. For example:
+
+
+| entity  | package | extends | abstract | description                                                       |
+|---------|---------|---------|----------|-------------------------------------------------------------------|
+| person  | people  |         | true     | person defines general attributes like firstName, lastName        |
+| user    | people  | person  |          | users extends persons, meaning it 'inherits' attribute definition |
+| patient | people  | person  |          | patient extends person, adding patientNumber                      |
+
+### 'Packages' sheet
+When data structures become larger, or when many data tables are loaded then the package mechanism enables to group your (meta)data. The packages sheet enables addition of meta-data describing the packages. For example:
+
+| name   | description                                                   | parent | tags     |
+|--------|---------------------------------------------------------------|--------|----------|
+| root   | my main package                                               |        |          |
+| people | sub package holding entities to describe all kinds of persons | root   | homepage |
+
+
+### 'Tags' sheet (BETA)
+Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. For example:
+
+| identifier | label                   | objectIRI               | relationLabel          | codeSystem | relationIRI |
+|------------|-------------------------|-------------------------|------------------------|------------|-------------|
+| like       | like                    |                         |                        |            |             |
+| homepage   | http://www.molgenis.org | http://www.molgenis.org | homepage               |            |             |
+| docs       | http://some.url         | http://www.molgenis.org | Documentation and Help | EDAM       | http://edamontology.org/topic_3061 |
+
+### 'Tags' options
+
+Required columns:
+* identifier : unique name of this tag, such that it can be referenced
+* label : the human readable label of the tag (e.g. the 'like' tag as shown above).
+
+Optional columns:
+* objectIRI: url to the value object (will become an hyperlink in the user interface)
+* relationLabel: human readible label of the relation, e.g. 'Documentation and Help'
+* relationIRI: url to the relation definition, e.g. http://edamontology.org/topic_3061
+* codeSystem: name of the code system used, e.g. EDAM
+
+## Model reference
+
+### 'Attributes' Options
+
+Required columns:
 * entity : name of the entity this attribute is part of
 * attribute : name of attribute, unique per entity
 
@@ -106,16 +150,7 @@ Optional columns (can be omitted):
 * labelAttribute : true/false to indicate that the value of this attribute should be used as label for the entity (in the dataexplorer when used in xref/mref)
 * readOnly true/false to indicate a readOnly attribute
 * tags : ability to tag the data referring to the tags sections, described below
-
-### 'Entities' sheet (optional)
-In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity', or use more advanced concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance). Optionally, you can group your entities using 'packages'. For example:
-
-
-| entity  | package | extends | abstract | description                                                       |
-|---------|---------|---------|----------|-------------------------------------------------------------------|
-| person  | people  |         | true     | person defines general attributes like firstName, lastName        |
-| user    | people  | person  |          | users extends persons, meaning it 'inherits' attribute definition |
-| patient | people  | person  |          | patient extends person, adding patientNumber                      |
+## Wish list
 
 ### 'Entities' options
 Required columns:
@@ -130,14 +165,6 @@ Optional columns:
 * description : free text description of the entity
 * tags : ability to tag the data referring to the tags sections, described below
 
-### 'Packages' sheet
-When data structures become larger, or when many data tables are loaded then the package mechanism enables to group your (meta)data. The packages sheet enables addition of meta-data describing the packages. For example:
-
-| name   | description                                                   | parent | tags     |
-|--------|---------------------------------------------------------------|--------|----------|
-| root   | my main package                                               |        |          |
-| people | sub package holding entities to describe all kinds of persons | root   | homepage |
-
 ### 'Packages' Options
 Required columns:
 
@@ -148,29 +175,6 @@ Optional columns:
 * parent : use when packages is a sub-package of another package
 * tags : mechanism to add flexible meta data such as ontology references, hyperlinks
 
-### 'Tags' sheet (BETA)
-Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. For example:
-
-| identifier | label                   | objectIRI               | relationLabel          | codeSystem | relationIRI |
-|------------|-------------------------|-------------------------|------------------------|------------|-------------|
-| like       | like                    |                         |                        |            |             |
-| homepage   | http://www.molgenis.org | http://www.molgenis.org | homepage               |            |             |
-| docs       | http://some.url         | http://www.molgenis.org | Documentation and Help | EDAM       | http://edamontology.org/topic_3061 |
-
-### 'Tags' options
-
-Required columns:
-* identifier : unique name of this tag, such that it can be referenced
-* label : the human readable label of the tag (e.g. the 'like' tag as shown above).
-
-Optional columns:
-* objectIRI: url to the value object (will become an hyperlink in the user interface)
-* relationLabel: human readible label of the relation, e.g. 'Documentation and Help'
-* relationIRI: url to the relation definition, e.g. http://edamontology.org/topic_3061
-* codeSystem: name of the code system used, e.g. EDAM
-
-## Wish list
-
 Change or change documentation:
 
 * 'required' and 'unique' (and xref_entity?) property for attribute?
@@ -180,3 +184,5 @@ Change or change documentation:
   * code, label, ismissing, description, ontology
   * use decorator to automatically produce identifier (optional)
 * validation rules
+
+
