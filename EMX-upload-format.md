@@ -74,7 +74,7 @@ The example below defines the model for entities 'city', 'patient' and 'user'. N
 | children    | patients | mref     |          | patients  |             |  parent-child relation  |
 | birthplace  | patients | xref     |          | cities    |             |  place of birth         |
 | disease     | patients |          |          |           |             |  disese description     |
-| username    | users    |          | FALSE    |           | TRUE        |  unique login name      |
+| userName    | users    |          | FALSE    |           | TRUE        |  unique login name      |
 | active      | users    | bool     |          |           |             |  whether user is active |
 
 ### 'Entities' sheet (optional)
