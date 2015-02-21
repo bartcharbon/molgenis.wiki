@@ -56,12 +56,12 @@ Users:
 
 Note: users looks exactly like person, except it has two columns more (userName, active).
 
-## Realistic model example. 
+## Model of the example
 
 Minimally, you need to provide the 'attributes' of your model (i.e., columns, properties). Optionally, you can also add metadata on entities (i.e., classes, tables), and packages (i.e, models and submodels)
 
 ### 'Attributes' sheet (required)
-The attributes sheet is used to define the data elements per data entity. The example below defines the model for entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'.
+The example below defines the model for entities 'city', 'person' and 'user'. Note that 'user' had exactly the same attributes as 'person' so we will use 'object orientation' to say that 'user' is a special kind of 'person'. This will be defined via the 'entities' sheet.
 
 | entity  | attribute   | dataType | nillable | refEntity | idAttribute | description             |
 |---------|-------------|----------|----------|-----------|-------------|-------------------------|
@@ -76,7 +76,7 @@ The attributes sheet is used to define the data elements per data entity. The ex
 | users   | active      | bool     | TRUE     |           |             |  whether user is active |
 
 ### 'Entities' sheet (optional)
-In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity', or use more advanced concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance). Optionally, you can group your entities using 'packages'. For example:
+In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity'. Here we wanted to show use of 'abstract' (for interfaces) and 'extends' (for inheritance):
 
 | entity  | package | extends | abstract | description                                                       |
 |---------|---------|---------|----------|-------------------------------------------------------------------|
@@ -101,17 +101,7 @@ Optionally, additional information can be provided beyond the standard meta data
 | homepage   | http://www.molgenis.org | http://www.molgenis.org | homepage               |            |             |
 | docs       | http://some.url         | http://www.molgenis.org | Documentation and Help | EDAM       | http://edamontology.org/topic_3061 |
 
-### 'Tags' options
 
-Required columns:
-* identifier : unique name of this tag, such that it can be referenced
-* label : the human readable label of the tag (e.g. the 'like' tag as shown above).
-
-Optional columns:
-* objectIRI: url to the value object (will become an hyperlink in the user interface)
-* relationLabel: human readible label of the relation, e.g. 'Documentation and Help'
-* relationIRI: url to the relation definition, e.g. http://edamontology.org/topic_3061
-* codeSystem: name of the code system used, e.g. EDAM
 
 ## Model reference
 
@@ -172,6 +162,18 @@ Optional columns:
 * parent : use when packages is a sub-package of another package
 * tags : mechanism to add flexible meta data such as ontology references, hyperlinks
 
+### 'Tags' options
+
+Required columns:
+* identifier : unique name of this tag, such that it can be referenced
+* label : the human readable label of the tag (e.g. the 'like' tag as shown above).
+
+Optional columns:
+* objectIRI: url to the value object (will become an hyperlink in the user interface)
+* relationLabel: human readible label of the relation, e.g. 'Documentation and Help'
+* relationIRI: url to the relation definition, e.g. http://edamontology.org/topic_3061
+* codeSystem: name of the code system used, e.g. EDAM
+
 Change or change documentation:
 
 * 'required' and 'unique' (and xref_entity?) property for attribute?
@@ -181,5 +183,4 @@ Change or change documentation:
   * code, label, ismissing, description, ontology
   * use decorator to automatically produce identifier (optional)
 * validation rules
-
 
