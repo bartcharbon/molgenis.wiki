@@ -71,7 +71,6 @@ The example below defines the model for entities 'city', 'patient' and 'user'. N
 | firstName   | persons  |          |          |           |             |  first name             |
 | lastName    | persons  |          |          |           |             |  family name            |
 | birthdate   | patients | date     |          |           |             |  day of birth           |
-| children    | patients | mref     |          | patients  |             |  parent-child relation  |
 | birthplace  | patients | xref     |          | cities    |             |  place of birth         |
 | disease     | patients |          |          |           |             |  disese description     |
 | userName    | users    |          | FALSE    |           | TRUE        |  unique login name      |
