@@ -1,8 +1,6 @@
 ## Introduction
 
-EMX (entity model extensible) is a flexible spreadsheet format to easily upload any tabular data using Excel or a zipfile of tab-delimited *.txt files. 
-
-This works because you can tell MOLGENIS the 'data model' of your data via special sheet named 'attributes'. You can upload the model in a seperate file or simply add them to the file holding your data.
+EMX (entity model extensible) is a flexible spreadsheet format to easily upload any tabular data using Excel or a zipfile of tab-delimited *.txt files. This works because you can tell MOLGENIS the 'model' of your data via a special sheet named 'attributes'.
 
 ## Minimal example
 For example, if you want to upload an Excel with sheet 'patients':
@@ -11,23 +9,25 @@ For example, if you want to upload an Excel with sheet 'patients':
 |-------------|-----------|----------|------------|------------|
 | john doe    | john      | doe      | 1976-13-03 | new york   |
 | jane doe    | jane      | doe      |            | metropolis |
-| pape doe    | papa      | doe      |            | new york   |
+| papa doe    | papa      | doe      |            | new york   |
 
-Then you must provide a model of your 'persons' via Excel with sheet named 'attributes':
+Then you must provide a model of your 'patients' via Excel with sheet named 'attributes':
 
-| entity   | attribute   | dataType | description             |
-|----------|-------------|----------|-------------------------|
-| patients | displayName |          | name                    |
-| patients | firstName   |          | first name              |
-| patients | lastName    |          | family name             |
-| patients | birthdate   | date     | day of birth            |
-| patients | birthplace  |          | place of birth          |
+| entity   | attribute   | dataType | idAttribute | description             |
+|----------|-------------|----------|-------------|-------------------------|
+| patients | displayName |          | TRUE        | name                    |
+| patients | firstName   |          |             | first name              |
+| patients | lastName    |          |             | family name             |
+| patients | birthdate   | date     |             | day of birth            |
+| patients | birthplace  |          |             | place of birth          |
+
+Entity should show the name of your data sheet. Each attribute the column headers in your data. Default dataType is 'string' so you only need to provide non-string values (int, date, decimal, etc). And you must always provide one idAttribute. 
 
 You can first upload the 'model' and then the 'data'. Or you can put the both into one file and upload in one go. What you prefer :-) [todo: provide example files for download]
 
-## Advanced example
+## Advanced data example
 
-Lets assume we want to upload the following data into MOLGENIS:
+Lets assume we want to upload multiple data sheets, with relations between them:
 
 Cities:
 
@@ -44,7 +44,7 @@ Patients:
 | jane doe    | jane      | doe      |            | metropolis |                    | none    |
 | pape doe    | papa      | doe      |            | new york   | john doe, jane doe | cardio  |
 
-Notes: birthplace refers to elements in the cityName values in the cities table. children contains comma seperated values refering to another patient via displayName (trailing spaces will be removed).
+Notes: birthplace refers to elements in the cityName values in the cities table. children contains comma separated values referring to another patient via displayName (trailing spaces will be removed).
 
 Users:
 
@@ -56,12 +56,12 @@ Users:
 
 Note: users looks similar patients, i.e. they are also persons having 'displayName', 'firstName', and 'lastName'. We will use this in the model below. 
 
-## Model of the example
+## Advanced model example
 
-Minimally, you need to provide the 'attributes' of your model (i.e., columns, properties). Optionally, you can also add metadata on entities (i.e., classes, tables), and packages (i.e, models and submodels)
+To model the data advanced data example, again you need to provide the 'attributes' (i.e., columns, properties). Optionally, you can also describe entities (i.e., classes, tables), and packages (i.e, models and submodels) which gives you some advanced options.
 
 ### 'Attributes' sheet (required)
-The example below defines the model for entities 'city', 'patient' and 'user'. Note that 'user' had some attributes shared with 'patients' so we will use 'object orientation' to say that both 'user' and 'patient' are a special kind of 'person'. This will be defined using the 'extends' relation in the 'entities' sheet below.
+The example below defines the model for entities 'city', 'patient' and 'user'. Note that 'users' had some attributes shared with 'patients' so we will use 'object orientation' to say that both 'user' and 'patient' are both a special kind of 'persons'. This will be defined using the 'extends' relation defined in the 'entities' sheet below.
 
 | entity   | attribute   | dataType | nillable | refEntity | idAttribute | description             |
 |----------|-------------|----------|----------|-----------|-------------|-------------------------|
@@ -77,16 +77,16 @@ The example below defines the model for entities 'city', 'patient' and 'user'. N
 | users    | active      | bool     | TRUE     |           |             |  whether user is active |
 
 ### 'Entities' sheet (optional)
-In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity'. Here we wanted to show use of 'abstract' (i.e., interfaces) to create model class 'persons' and 'extends' (i.e., subclass, inheritance) to define that 'user' and 'patient' have the same attributes as 'persons'. Also we wanted to group all in a package called 'hospital'.
+In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity'. Here we wanted to show use of 'abstract' (i.e., interfaces) to create model class 'persons' and 'extends' (i.e., subclass, inheritance) to define that 'user' and 'patient' have the same attributes as 'persons'. When data model become larger, or when many data sheets are loaded then the 'package' construct enables you to group your (meta)data. 
 
-| entity   | package   | extends | abstract | description                                                       |
-|----------|-----------|---------|----------|-------------------------------------------------------------------|
-| persons  | hospital  |         | true     | person defines general attributes like firstName, lastName        |
-| users    | hospital  | persons |          | users extends persons, meaning it 'inherits' attribute definition |
-| patients | hospital  | persons |          | patient extends person, adding patientNumber                      |
+| package  | entity   | extends | abstract | description                                                       |
+|----------|----------|---------|----------|-------------------------------------------------------------------|
+| hospital | persons  |         | true     | person defines general attributes like firstName, lastName        |
+| hospital | users    | persons |          | users extends persons, meaning it 'inherits' attribute definition |
+| hospital | patients | persons |          | patient extends person, adding patientNumber                      |
 
 ### 'Packages' sheet (optional)
-When data structures become larger, or when many data tables are loaded then the package mechanism enables to group your (meta)data. The packages sheet enables addition of meta-data describing the packages. In addition you can use 'tags' to add custom properties beyond what EMX provides. For example:
+Package allow you to create several models in your system, describe the and next them using the 'parent' relationship. In addition you can use 'tags' to add custom properties beyond what EMX provides. For example:
 
 | name     | description                                                   | parent | tags     |
 |----------|---------------------------------------------------------------|--------|----------|
