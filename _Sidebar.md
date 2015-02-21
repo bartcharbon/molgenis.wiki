@@ -2,12 +2,7 @@
 
 * **Using MOLGENIS**
   * Upload
-    * [[Using the upload wizard]]
     * [[EMX upload Format]]
-  * Explore
-    * [[Using data explorer]]
-    * [[Using annotators]]
-  * Scriptable APIs
     * [[REST API v1]]
     * [[R-project API v1]]
   * Customization
