@@ -85,7 +85,7 @@ In most cases the 'attributes' sheet is all you need. However, in some cases you
 | users    | hospital  | persons |          | users extends persons, meaning it 'inherits' attribute definition |
 | patients | hospital  | persons |          | patient extends person, adding patientNumber                      |
 
-### 'Packages' sheet
+### 'Packages' sheet (optional)
 When data structures become larger, or when many data tables are loaded then the package mechanism enables to group your (meta)data. The packages sheet enables addition of meta-data describing the packages. In addition you can use 'tags' to add custom properties beyond what EMX provides. For example:
 
 | name     | description                                                   | parent | tags     |
@@ -93,7 +93,7 @@ When data structures become larger, or when many data tables are loaded then the
 | root     | my main package                                               |        |          |
 | hospital | sub package holding entities to describe all kinds of persons | root   | homepage |
 
-### 'Tags' sheet (BETA)
+### 'Tags' sheet (optional, BETA)
 Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. For example:
 
 | identifier | label                   | objectIRI               | relationLabel          | codeSystem | relationIRI |
@@ -102,11 +102,9 @@ Optionally, additional information can be provided beyond the standard meta data
 | homepage   | http://www.molgenis.org | http://www.molgenis.org | homepage               |            |             |
 | docs       | http://some.url         | http://www.molgenis.org | Documentation and Help | EDAM       | http://edamontology.org/topic_3061 |
 
+## EMX reference documentation
 
-
-## Model reference
-
-### 'Attributes' Options
+### 'Attributes'
 
 Required columns:
 * entity : name of the entity this attribute is part of
