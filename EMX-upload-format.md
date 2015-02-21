@@ -2,7 +2,7 @@
 
 EMX (entity model extensible) is a flexible spreadsheet format to easily upload any tabular data using Excel or a zipfile of tab-delimited *.txt files. 
 
-This works because you can tell MOLGENIS the structure of your data sheets or *.txt files. You can upload this 'data model' via special sheet named 'attributes' (required). You can upload the model separately or simply add them in the same file as your data sheets.
+This works because you can tell MOLGENIS the 'data model' of your data via special sheet named 'attributes'. You can upload the model in a seperate file or simply add them to the file holding your data.
 
 ## Minimal example
 For example, if you want to upload an Excel with sheet 'patients':
