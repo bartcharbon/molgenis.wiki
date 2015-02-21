@@ -87,21 +87,12 @@ In most cases the 'attributes' sheet is all you need. However, in some cases you
 | hospital | patients | persons |          | patient extends person, adding patientNumber                      |
 
 ### 'Packages' sheet (optional)
-Package allow you to create several models in your system, describe the and next them using the 'parent' relationship. In addition you can use 'tags' to add custom properties beyond what EMX provides. For example:
+Package allow you to create several models in your system, describe the and next them using the 'parent' relationship. For example:
 
-| name     | description                                                   | parent | tags     |
-|----------|---------------------------------------------------------------|--------|----------|
-| root     | my main package                                               |        |          |
-| hospital | sub package holding entities to describe all kinds of persons | root   | homepage |
-
-### 'Tags' sheet (optional, BETA)
-Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. For example:
-
-| identifier | label                   | objectIRI               | relationLabel          | codeSystem | relationIRI |
-|------------|-------------------------|-------------------------|------------------------|------------|-------------|
-| like       | like                    |                         |                        |            |             |
-| homepage   | http://www.molgenis.org | http://www.molgenis.org | homepage               |            |             |
-| docs       | http://some.url         | http://www.molgenis.org | Documentation and Help | EDAM       | http://edamontology.org/topic_3061 |
+| name     | description                                                   | parent |
+|----------|---------------------------------------------------------------|--------|
+| root     | my main package                                               |        |
+| hospital | sub package holding entities to describe all kinds of persons | root   |
 
 ## EMX model reference documentation
 
@@ -163,6 +154,17 @@ Optional columns:
 * description : free text description of the package
 * parent : use when packages is a sub-package of another package
 * tags : mechanism to add flexible meta data such as ontology references, hyperlinks
+
+## BETA feature: 'tags'
+
+### 'Tags' sheet (optional, BETA)
+Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. For example:
+
+| identifier | label                   | objectIRI               | relationLabel          | codeSystem | relationIRI |
+|------------|-------------------------|-------------------------|------------------------|------------|-------------|
+| like       | like                    |                         |                        |            |             |
+| homepage   | http://www.molgenis.org | http://www.molgenis.org | homepage               |            |             |
+| docs       | http://some.url         | http://www.molgenis.org | Documentation and Help | EDAM       | http://edamontology.org/topic_3061 |
 
 ### 'Tags' options
 
