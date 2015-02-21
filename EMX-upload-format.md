@@ -64,18 +64,18 @@ To model the data advanced data example, again you need to provide the 'attribut
 ### 'Attributes' sheet (required)
 The example below defines the model for entities 'city', 'patient' and 'user'. Note that 'users' had some attributes shared with 'patients' so we will use 'object orientation' to say that both 'user' and 'patient' are both a special kind of 'persons'. This will be defined using the 'extends' relation defined in the 'entities' sheet below.
 
-| entity   | attribute   | dataType | nillable | refEntity | idAttribute | description             |
+| entity   | name        | dataType | nillable | refEntity | idAttribute | description             |
 |----------|-------------|----------|----------|-----------|-------------|-------------------------|
-| cities   | cityName    |          |          |           | TRUE        |  unique city name       |
-| persons  | displayName |          |          |           | TRUE        |  unique name            |
+| cities   | cityName    |          | FALSE    |           | TRUE        |  unique city name       |
+| persons  | displayName |          | FALSE    |           | TRUE        |  unique name            |
 | persons  | firstName   |          |          |           |             |  first name             |
 | persons  | lastName    |          |          |           |             |  family name            |
-| patients | birthdate   | date     | TRUE     |           |             |  day of birth           |
-| patients | children    | mref     | TRUE     | person    |             |  parent-child relation  |
-| patients | birthplace  | xref     | TRUE     | city      |             |  place of birth         |
+| patients | birthdate   | date     |          |           |             |  day of birth           |
+| patients | children    | mref     |          | person    |             |  parent-child relation  |
+| patients | birthplace  | xref     |          | city      |             |  place of birth         |
 | patients | disease     |          |          |           |             |  disese description     |
-| users    | username    |          |          |           | TRUE        |  unique login name      |
-| users    | active      | bool     | TRUE     |           |             |  whether user is active |
+| users    | username    |          | FALSE    |           | TRUE        |  unique login name      |
+| users    | active      | bool     |          |           |             |  whether user is active |
 
 ### 'Entities' sheet (optional)
 In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity'. Here we wanted to show use of 'abstract' (i.e., interfaces) to create model class 'persons' and 'extends' (i.e., subclass, inheritance) to define that 'user' and 'patient' have the same attributes as 'persons'. When data model become larger, or when many data sheets are loaded then the 'package' construct enables you to group your (meta)data. 
