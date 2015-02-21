@@ -29,14 +29,14 @@ You can first upload the 'model' and then the 'data'. Or you can put the both in
 
 Lets assume we want to upload the following data into MOLGENIS:
 
-### Cities
+Cities:
 
 | cityName   |
 |------------|
 | new york   |
 | metropolis |
 
-### Persons
+Persons:
 
 | displayName | firstName | lastName | birthdate  | birthplace | children           |
 |-------------|-----------|----------|------------|------------|--------------------|
@@ -46,7 +46,7 @@ Lets assume we want to upload the following data into MOLGENIS:
 
 Notes: birthplace refers to elements in the cityName values in the cities table. children contains comma seperated values refering to other person instances via displayName (trailing spaces will be removed).
 
-### Users
+Users:
 
 | userName | active | displayName | firstName | lastName | birthdate  | birthplace | children           |
 |----------|--------|-------------|-----------|----------|------------|------------|--------------------|
@@ -75,11 +75,8 @@ The attributes sheet is used to define the data elements per data entity. The ex
 | users   | username    |          |          |           | TRUE        |  unique login name      |
 | users   | active      | bool     | TRUE     |           |             |  whether user is active |
 
-
-
 ### 'Entities' sheet (optional)
 In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity', or use more advanced concepts such as 'abstract' (for interfaces) and 'extends' (for inheritance). Optionally, you can group your entities using 'packages'. For example:
-
 
 | entity  | package | extends | abstract | description                                                       |
 |---------|---------|---------|----------|-------------------------------------------------------------------|
@@ -94,7 +91,6 @@ When data structures become larger, or when many data tables are loaded then the
 |--------|---------------------------------------------------------------|--------|----------|
 | root   | my main package                                               |        |          |
 | people | sub package holding entities to describe all kinds of persons | root   | homepage |
-
 
 ### 'Tags' sheet (BETA)
 Optionally, additional information can be provided beyond the standard meta data described above. Therefore all meta-data elements can be tagged in simple or advanced ways (equivalent to using RDF triples). For example, above in the packages example there is a 'homepage' tag provided. For example:
