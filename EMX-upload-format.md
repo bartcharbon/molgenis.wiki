@@ -13,15 +13,15 @@ For example, if you want to upload an Excel with sheet 'patients':
 
 Then you must provide a model of your 'patients' via Excel with sheet named 'attributes':
 
-| entity   | attribute   | dataType | idAttribute | description             |
-|----------|-------------|----------|-------------|-------------------------|
-| patients | displayName |          | TRUE        | name                    |
-| patients | firstName   |          |             | first name              |
-| patients | lastName    |          |             | family name             |
-| patients | birthdate   | date     |             | day of birth            |
-| patients | birthplace  |          |             | place of birth          |
+| entity   | attribute   | dataType | idAttribute | nillable | description             |
+|----------|-------------|----------|-------------|----------|-------------------------|
+| patients | displayName |          | TRUE        | FALSE    | name                    |
+| patients | firstName   |          |             |          | first name              |
+| patients | lastName    |          |             |          | family name             |
+| patients | birthdate   | date     |             |          | day of birth            |
+| patients | birthplace  |          |             |          | place of birth          |
 
-Entity should show the name of your data sheet. Each attribute the column headers in your data. Default dataType is 'string' so you only need to provide non-string values (int, date, decimal, etc). And you must always provide one idAttribute. 
+'entity' should show the name of your data sheet. Each attribute the column headers in your data. Default dataType is 'string' so you only need to provide non-string values (int, date, decimal, etc). And you must always provide one idAttribute that has 'nillable' = 'FALSE'.
 
 You can first upload the 'model' and then the 'data'. Or you can put the both into one file and upload in one go. What you prefer :-) [todo: provide example files for download]
 
