@@ -14,13 +14,13 @@ For example, if you want to upload an Excel with sheet 'patients':
 
 Then you must provide a model of your 'patients' via Excel with sheet named 'attributes':
 
-| entity   | attribute   | dataType | idAttribute | nillable | description             |
-|----------|-------------|----------|-------------|----------|-------------------------|
-| patients | displayName |          | TRUE        | FALSE    | name                    |
-| patients | firstName   |          |             |          | first name              |
-| patients | lastName    |          |             |          | family name             |
-| patients | birthdate   | date     |             |          | day of birth            |
-| patients | birthplace  |          |             |          | place of birth          |
+| name        | entity   | dataType | idAttribute | nillable | description             |
+|-------------|----------|----------|-------------|----------|-------------------------|
+| displayName | patients |          | TRUE        | FALSE    | name                    |
+| firstName   | patients |          |             |          | first name              |
+| lastName    | patients |          |             |          | family name             |
+| birthdate   | patients | date     |             |          | day of birth            |
+| birthplace  | patients |          |             |          | place of birth          |
 
 'entity' should show the name of your data sheet. Each attribute the column headers in your data. Default dataType is 'string' so you only need to provide non-string values (int, date, decimal, etc). And you must always provide one idAttribute that has 'nillable' = 'FALSE'.
 
@@ -64,27 +64,28 @@ To model the data advanced data example, again you need to provide the 'attribut
 ### 'Attributes' sheet (required)
 The example below defines the model for entities 'city', 'patient' and 'user'. Note that 'users' had some attributes shared with 'patients' so we will use 'object orientation' to say that both 'user' and 'patient' are both a special kind of 'persons'. This will be defined using the 'extends' relation defined in the 'entities' sheet below.
 
-| entity   | name        | dataType | nillable | refEntity | idAttribute | description             |
-|----------|-------------|----------|----------|-----------|-------------|-------------------------|
-| cities   | cityName    |          | FALSE    |           | TRUE        |  unique city name       |
-| persons  | displayName |          | FALSE    |           | TRUE        |  unique name            |
-| persons  | firstName   |          |          |           |             |  first name             |
-| persons  | lastName    |          |          |           |             |  family name            |
-| patients | birthdate   | date     |          |           |             |  day of birth           |
-| patients | children    | mref     |          | person    |             |  parent-child relation  |
-| patients | birthplace  | xref     |          | city      |             |  place of birth         |
-| patients | disease     |          |          |           |             |  disese description     |
-| users    | username    |          | FALSE    |           | TRUE        |  unique login name      |
-| users    | active      | bool     |          |           |             |  whether user is active |
+| name        | entity   | dataType | nillable | refEntity | idAttribute | description             |
+|-------------|----------|----------|----------|-----------|-------------|-------------------------|
+| cityName    | cities   |          | FALSE    |           | TRUE        |  unique city name       |
+| displayName | persons  |          | FALSE    |           | TRUE        |  unique name            |
+| firstName   | persons  |          |          |           |             |  first name             |
+| lastName    | persons  |          |          |           |             |  family name            |
+| birthdate   | patients | date     |          |           |             |  day of birth           |
+| children    | patients | mref     |          | person    |             |  parent-child relation  |
+| birthplace  | patients | xref     |          | city      |             |  place of birth         |
+| disease     | patients |          |          |           |             |  disese description     |
+| username    | users    |          | FALSE    |           | TRUE        |  unique login name      |
+| active      | users    | bool     |          |           |             |  whether user is active |
 
 ### 'Entities' sheet (optional)
 In most cases the 'attributes' sheet is all you need. However, in some cases you may want to add more details on the 'entity'. Here we wanted to show use of 'abstract' (i.e., interfaces) to create model class 'persons' and 'extends' (i.e., subclass, inheritance) to define that 'user' and 'patient' have the same attributes as 'persons'. When data model become larger, or when many data sheets are loaded then the 'package' construct enables you to group your (meta)data. 
 
-| package  | entity   | extends | abstract | description                                                       |
+| name     | package  | extends | abstract | description                                                       |
 |----------|----------|---------|----------|-------------------------------------------------------------------|
-| hospital | persons  |         | true     | person defines general attributes like firstName, lastName        |
-| hospital | users    | persons |          | users extends persons, meaning it 'inherits' attribute definition |
-| hospital | patients | persons |          | patient extends person, adding patientNumber                      |
+| cities   | hospital |         |          | list of cities
+| persons  | hospital |         | true     | person defines general attributes like firstName, lastName        |
+| users    | hospital | persons |          | users extends persons, meaning it 'inherits' attribute definition |
+| patients | hospital | persons |          | patient extends person, adding patientNumber                      |
 
 ### 'Packages' sheet (optional)
 Package allow you to create several models in your system, describe the and next them using the 'parent' relationship. For example:
