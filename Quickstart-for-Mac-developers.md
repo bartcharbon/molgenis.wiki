@@ -14,14 +14,15 @@ install git from http://git-scm.com/download/mac
 
 ### 2. Configure mysql
 
-open terminal and start mysql client via command: /usr/local/mysql/bin/mysql -u root
+open terminal and start mysql client via command: 
 
-create database and permissions via command:
+    /usr/local/mysql/bin/mysql -u root
 
-create database omx;
-grant all privileges on omx.* to molgenis@localhost identified by 'molgenis';
-flush privileges;
+in mysql client create database and permissions via command:
 
+    create database omx;
+    grant all privileges on omx.* to molgenis@localhost identified by 'molgenis';
+    flush privileges;
 
 ### 3. Configure Eclipse
 
