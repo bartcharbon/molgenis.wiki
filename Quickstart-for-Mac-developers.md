@@ -44,6 +44,7 @@ create acount on github.com
 copy the cloneURL
 
 open terminal (mkdir if needed) and type 
+
     cd ~/git 
     git clone http://github.com/[YOURACCOUNT]/molgenis
 
