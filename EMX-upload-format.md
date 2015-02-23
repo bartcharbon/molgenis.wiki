@@ -26,7 +26,7 @@ Then you must provide a model of your 'patients' via Excel with sheet named 'att
 
 You can first upload the 'model' and then the 'data'. Or you can put the both into one file and upload in one go. What you prefer :-) [todo: provide example files for download]
 
-## Advanced data example[download](example2.xlsx)
+## Advanced data example ([download](example2.xlsx))
 
 Lets assume we want to upload multiple data sheets, with relations between them:
 
