@@ -63,7 +63,7 @@ select (and wait to install all kinds of maven connectors)
 
 Right mouse 'molgenis' -> Run as -> Maven install.
 
-Right mouse 'molgenis-app' -> Run as -> Run maven 
+Right mouse 'molgenis-app' -> Run as -> Maven build ... -> in goals type 'jetty:run' and 
 
 ### Frequently asked questions
 
