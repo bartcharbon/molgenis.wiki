@@ -2,8 +2,7 @@ The MOLGENIS R API client allows you to retrieve, create, update and delete enti
 
 Just add ```source("http://your.molgenis.url/molgenis.R")``` at the top of your script and you can connect to a MOLGENIS server. Typically the first thing you do is login and the last thing is logout.
 
-NOTE: For https connections use ```eval(expr = parse(text = getURL("https://molgenis56.target.rug.nl/molgenis.R?molgenis-token=${molgenisToken}")))
-```  
+NOTE: For https connections use ```eval(expr = parse(text = getURL("https://molgenis56.target.rug.nl/molgenis.R?molgenis-token=${molgenisToken}")))```  
 
 **First example**
 
