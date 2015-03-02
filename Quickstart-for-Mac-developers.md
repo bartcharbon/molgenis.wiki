@@ -26,7 +26,9 @@ in mysql client create database and permissions via command:
 
 ### 3. Configure Eclipse
 
-open Eclipse in a fresh workspace (not same dir as git!)
+start Eclipse from the commandline (via Dock will not work!)
+
+when asked, create fresh workspace folder (not same folder as git!)
 
 go to 'Help' -> 'Eclipse market place'
 
@@ -62,3 +64,7 @@ select (and wait to install all kinds of maven connectors)
 Right mouse 'molgenis' -> Run as -> Maven install.
 
 Right mouse 'molgenis-app' -> Run as -> Run maven 
+
+### Frequently asked questions
+
+1. I get maven build error 'env not available'. Solution: start Eclipse from commandline.
