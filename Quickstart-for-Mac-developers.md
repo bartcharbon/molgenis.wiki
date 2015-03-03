@@ -53,7 +53,21 @@ open terminal (mkdir if needed) and type
 
 More information about forking can be found here: https://help.github.com/articles/fork-a-repo
 
-### 5. Import, build and run MOLGENIS in Eclipse
+### 5. Configure the default admin password
+
+Create the directory ~/.molgenis/omx and create a file called molgenis-server.properties in this folder (~ is your home folder)
+
+Add user and database properties to this file, such as this example:
+
+    db_user=molgenis
+    db_password=molgenis
+    db_uri=jdbc:mysql://localhost/omx
+    admin.password=admin
+    user.password=admin
+
+If these properties are not present, the MolgenisDatabasePopulator will fail (RuntimeException). This properties-file should be in your home folder, if the file is not there yet, just create it.
+
+### 6. Import, build and run MOLGENIS in Eclipse
 
 In eclipse, choose 'File' -> 'Import' -> 'Import existing Maven projects'
 
