@@ -120,7 +120,7 @@ Optional columns (can be omitted):
   * compound : way to assemble complex entities from building blocks (will be shown as tree in user interface); requires refEntity to be provided
 * refEntity : used in combination with xref, mref or compound. Should refer to an entity.
 * nillable : whether the column may be left empty. Default: false
-* idAttribute : whether this field is the unique key for the entity. Default: false
+* idAttribute : whether this field is the unique key for the entity. Default: false. Use 'AUTO' for auto generated (string) identifiers.
 * description : free text documentation describing the attribute
 * rangeMin : used to set range in case of int attributes
 * rangeMax : used to set range in case of int attributes
