@@ -8,7 +8,7 @@ For example, if you want to upload an Excel with sheet 'patients':
 
 | displayName | firstName | lastName | birthdate  | birthplace |
 |-------------|-----------|----------|------------|------------|
-| john doe    | john      | doe      | 1976-13-03 | new york   |
+| john doe    | john      | doe      | 1976-03-13 | new york   |
 | jane doe    | jane      | doe      |            | metropolis |
 | papa doe    | papa      | doe      |            | new york   |
 
@@ -17,10 +17,10 @@ Then you must provide a model of your 'patients' via Excel with sheet named 'att
 | name        | entity   | dataType | idAttribute | nillable | description             |
 |-------------|----------|----------|-------------|----------|-------------------------|
 | displayName | patients |          | TRUE        | FALSE    | name                    |
-| firstName   | patients |          |             |          | first name              |
-| lastName    | patients |          |             |          | family name             |
-| birthdate   | patients | date     |             |          | day of birth            |
-| birthplace  | patients |          |             |          | place of birth          |
+| firstName   | patients |          |             | FALSE    | first name              |
+| lastName    | patients |          |             | FALSE    | family name             |
+| birthdate   | patients | date     |             | FALSE    | day of birth            |
+| birthplace  | patients |          |             | FALSE    | place of birth          |
 
 'entity' should show the name of your data sheet. Each attribute the column headers in your data. Default dataType is 'string' so you only need to provide non-string values (int, date, decimal, etc). And you must always provide one idAttribute that has 'nillable' = 'FALSE'.
 
