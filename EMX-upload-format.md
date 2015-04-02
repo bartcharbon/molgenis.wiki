@@ -127,7 +127,7 @@ Optional columns (can be omitted):
 * lookupAttribute : true/false to indicate that the attribute should appear in the xref/mref search dropdown in the dataexplorer
 * label : optional human readable name of the attribute
 * aggregateable : true/false to indicate if the user can use this atrribute in an aggregate query
-* labelAttribute : true/false to indicate that the value of this attribute should be used as label for the entity (in the dataexplorer when used in xref/mref)
+* labelAttribute : true/false to indicate that the value of this attribute should be used as label for the entity (in the dataexplorer when used in xref/mref). Default: false
 * readOnly true/false to indicate a readOnly attribute
 * tags : ability to tag the data referring to the tags sections, described below
 ## Wish list
