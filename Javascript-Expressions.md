@@ -27,10 +27,10 @@ Methods from this API return an object to which a method can be directly applied
 |[isNull](#isNull)|Returns true if the value is `null`.|
 |[not](#not)|Returns the logically not of the left operand value.|
 |[or](#or)|Returns the logically or of the left operand value and the right operand value.|
-|[gt](#gt)|Returns if left operand value is greater than right operand value.|
-|[lt](#lt)|Returns if left operand value is lower than right operand value.|
-|[ge](#ge)|Returns if left operand value is greater equal than right operand value.|
-|[le](#le)|Returns if left operand value is lower equal than right operand value.|
+|[gt](#gt)|Returns true if left operand value is greater than right operand value.|
+|[lt](#lt)|Returns true if left operand value is lower than right operand value.|
+|[ge](#ge)|Returns true if left operand value is greater equal than right operand value.|
+|[le](#le)|Returns true if left operand value is lower equal than right operand value.|
 
 # <a name="dollar"></a> $
 Returns the attribute value of the current entity.
