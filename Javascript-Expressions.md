@@ -39,7 +39,7 @@ Returns the attribute value of the current entity.
 `$(attributeName)`
   
 **Parameters**  
-_attributeName_, the name of the attribute where to retrieve the value for.
+_attributeName_, the name of the attribute where to retrieve the value from.
   
 **Example**  
 `$('myAttribute')`
@@ -69,13 +69,13 @@ _power_, the power to raise the value to.
 `$('myAttribute').pow(2)`
 
 # <a name="div"></a>div
-Returns result of first operand value divided by second operand value. The operands must be either be of integer or decimal type. The result of the div operations is always of decimal type.
+Returns result of first operand value divided by second operand value. The operands must either be of integer or decimal type. The result of the div operations is always of decimal type.
 
 **Syntax**  
 `div(value)`  
 
 **Parameters**  
-_value_, he right operand Value.  
+_value_, the right operand value.  
 
 **Example**  
 `$('myAttribute').div($('anotherAttribute'))`
@@ -142,7 +142,7 @@ None
 `$('myBooleanAttribute').not()`
 
 # <a name="or"></a>or
-Returns the logically or between the lefthand boolean operand and the righthand boolean operand.
+Returns the logical OR between the lefthand boolean operand and the righthand boolean operand.
 
 **Syntax**  
 `or(value)`  
@@ -154,49 +154,49 @@ _value_, boolean expression.
 `$('myBooleanAttribute').or($('anotherBooleanAttribute'))`
 
 # <a name="gt"></a>gt
-Returns if left operand value is greater than right operand value. The operands must be either be of int, long or decimal type.
+Returns if left operand value is greater than right operand value. The operands must either be of int, long or decimal type.
 
 **Syntax**  
 `gt(value)`  
 
 **Parameters**  
-_value_, the Value to be compared to.
+_value_, the value to be compared to.
 
 **Example**  
 `$('myAttribute').gt($('anotherAttribute'))`
 
 # <a name="lt"></a>lt
-Returns if left operand value is less than right operand value. The operands must be either be of int, long or decimal type.
+Returns if left operand value is less than right operand value. The operands must either be of int, long or decimal type.
 
 **Syntax**  
 `lt(value)`  
 
 **Parameters**  
-_value_, the Value to be compared to.
+_value_, the value to be compared to.
 
 **Example**  
 `$('myAttribute').lt($('anotherAttribute'))`
 
 # <a name="ge"></a>ge
-Returns if left operand value is greater than or equal to right operand value. The operands must be either be of int, long or decimal type.
+Returns if left operand value is greater than or equal to right operand value. The operands must either be of int, long or decimal type.
 
 **Syntax**  
 `ge(value)`  
 
 **Parameters**  
-_value_, the Value to be compared to.
+_value_, the value to be compared to.
 
 **Example**  
 `$('myAttribute').ge($('anotherAttribute'))`
 
 # <a name="le"></a>le
-Returns if left operand value is less than or equal to the right operand value. The operands must be either be of int, long or decimal type.
+Returns if left operand value is less than or equal to the right operand value. The operands must either be of int, long or decimal type.
 
 **Syntax**  
 `le(value)`  
 
 **Parameters**  
-_value_, the Value to be compared to.
+_value_, the value to be compared to.
 
 **Example**  
 `$('myAttribute').le($('anotherAttribute'))`
