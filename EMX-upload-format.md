@@ -131,6 +131,7 @@ Optional columns (can be omitted):
 * readOnly true/false to indicate a readOnly attribute
 * tags : ability to tag the data referring to the tags sections, described below
 * validationExpression : javascript validation expression that must return a bool. Must return true if valid and false if invalid. See for a syntax description the section [[Javascript Expressions]]
+
 ## Wish list
 
 ### 'Entities' options
