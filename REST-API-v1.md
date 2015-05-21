@@ -3,13 +3,13 @@ The MOLGENIS REST API allows you to retrieve and modify your data model entities
 ## Quick Start
 Your MOLGENIS data model defines the resources and resource collections that can be accessed and modified. Lets assume that your data model contains the entities DataSet, Protocol and Feature. The REST API will consist of the following endpoints:
 
-### Resource collections
+### Entity collections
 *Endpoints*
 * http://your.molgenis.url/api/v1/dataset
 * http://your.molgenis.url/api/v1/protocol
 * http://your.molgenis.url/api/v1/feature
 
-#### Retrieve resource collections
+#### Retrieve entity collections
 *Request*
 ```
 GET http://your.molgenis.url/api/v1/dataset 
@@ -37,7 +37,7 @@ GET http://your.molgenis.url/api/v1/dataset
     }]
 }
 ```
-#### Delete resource collections
+#### Delete entity collections
 *Request*
 ```
 DELETE http://your.molgenis.url/api/v1/dataset 
@@ -46,7 +46,7 @@ DELETE http://your.molgenis.url/api/v1/dataset
 ```javascript
 204 No Content
 ```
-### Resource meta data
+### Entity meta data
 Assuming that you have entities 'datasets', 'protocol' and 'features' then you can retrieve the metadata as follows:
 
 *Endpoints*
@@ -54,7 +54,7 @@ Assuming that you have entities 'datasets', 'protocol' and 'features' then you c
 * http://your.molgenis.url/api/v1/protocol/meta
 * http://your.molgenis.url/api/v1/feature/meta
 
-#### Retrieve resource meta data
+#### Retrieve entity meta data
 *Request*
 ```
 GET http://your.molgenis.url/api/v1/dataset/meta
@@ -90,7 +90,7 @@ GET http://your.molgenis.url/api/v1/dataset/meta
     "labelAttribute": "Identifier"
 }
 ```
-#### Delete resource meta data
+#### Delete entity meta data
 Deletes resource meta data and all data associated with this resource.
 
 *Request*
@@ -107,7 +107,7 @@ DELETE http://your.molgenis.url/api/v1/dataset/meta
 * http://your.molgenis.url/api/v1/protocol/<entity id>
 * http://your.molgenis.url/api/v1/feature/<entity id>
 
-#### Retrieve resource
+#### Retrieve entity instance
 *Request*
 ```
 GET http://your.molgenis.url/api/v1/dataset/1
@@ -126,7 +126,7 @@ GET http://your.molgenis.url/api/v1/dataset/1
 ```
 *href* is the location of this resource, *name* is a string value and *protocol* is the location of the entity that this dataset refers to.
  
-#### Create resource
+#### Create entity instance
 *Request*
 ```
 POST http://your.molgenis.url/api/v1/dataset
@@ -149,7 +149,7 @@ Content-Type: application/json
     }
 }
 ```
-#### Update resource
+#### Update entity instance
 *Request*
 ```
 PUT http://your.molgenis.url/api/v1/dataset/3
@@ -164,7 +164,24 @@ Content-Type: application/json
 204 No Content
 ```
 
-#### Delete resource
+#### Update only one attribute value of entity instance
+Context: if you only want to change one attribute without needing to provide all other attributes:
+
+*Request*
+```
+PUT http://your.molgenis.url/api/v1/dataset/3/name
+Content-Type: application/json
+
+{
+    "name": "renamed data set"
+}
+```
+*Response*
+```
+204 No Content
+```
+
+#### Delete entity instance
 *Request*
 ```
 DELETE http://your.molgenis.url/api/v1/dataset/3
