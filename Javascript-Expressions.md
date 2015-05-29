@@ -13,6 +13,7 @@ Methods from this API return an object to which a method can be directly applied
 ### Examples
     $('gender').isNull().not().value()
     $('gender').eq('Female').or($('name').isNull()).value()
+    $('Abnormality_of_the_umbilical_cord').eq(true).value()
 
 ## Methods
 |Name|Description|
