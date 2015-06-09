@@ -48,4 +48,8 @@ GET http://your.molgenis.url/api/v1/<entity_name>?sort=attr0
 GET http://your.molgenis.url/api/v1/<entity_name>?sort=attr0:asc
 GET http://your.molgenis.url/api/v1/<entity_name>?sort=attr0:desc
 GET http://your.molgenis.url/api/v1/<entity_name>?sort=attr0:desc,attr1
+GET http://your.molgenis.url/api/v1/<entity_name>?start=40&num=20
+GET http://your.molgenis.url/api/v1/<entity_name>?q=attr0==val
+GET http://your.molgenis.url/api/v1/<entity_name>?q=attr0!=val
+GET http://your.molgenis.url/api/v1/<entity_name>?q=attr0!=val;q=attr1=ge=5
 ```
