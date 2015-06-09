@@ -1,4 +1,5 @@
 # MOLGENIS REST API v2
+For query syntax see [RSQL parser](https://github.com/jirutka/rsql-parser).
 
 ### Entity: Read
 Key | Type | Description
