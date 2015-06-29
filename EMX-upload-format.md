@@ -9,7 +9,7 @@ For all technical names in the EMX format, the following rules apply:
 - Maximum length for names is 30 chars.
 - Keywords used by programming languages (e.g. java, javascript, mysql) are not allowed.
 
-These rules only apply to the technical names, labels are not limited by those rules.
+These rules only apply to the technical names, labels are not limited by these rules.
 
 ## Minimal example ([download](example1.xlsx))
 
