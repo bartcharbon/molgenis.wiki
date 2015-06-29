@@ -2,6 +2,7 @@
 
 EMX (entity model extensible) is a flexible spreadsheet format to easily upload any tabular data using Excel or a zipfile of tab-delimited *.txt files. This works because you can tell MOLGENIS the 'model' of your data via a special sheet named 'attributes'.
 
+## Rules for technical names
 For all technical names in the EMX format, the following rules apply:
 - No special characters, except for; '_' and '#', only letters, numbers are allowed.
 - No names starting with digits. 
