@@ -129,25 +129,21 @@ GET http://your.molgenis.url/api/v1/dataset/1
 #### Create entity instance
 *Request*
 ```
-POST http://your.molgenis.url/api/v1/dataset
+POST http://your.molgenis.url/api/v1/person
 Content-Type: application/json
 
 {
-    "name": "my third data set",
-    "protocol": 10
+    "age": "17",
+    "driverslicence": true
 }
+
 ```
 *Response*
-```javascript
-200 OK
-
-{
-    "href": "/api/v1/dataset/3",
-    "name": "my third data set",
-    "protocol": {
-        "href": "/api/v1/dataset/3/protocol"
-    }
-}
+```
+201 Created
+```
+In the response headers you can find the id of the newly created resource:
+Example: Location: /api/v1/person/AAAACTUMDL2N4BTTSWWS6PQAAE 
 ```
 #### Update entity instance
 *Request*
