@@ -141,7 +141,7 @@ Content-Type: application/json
 *Response*
 ```
 201 Created
-```
+
 In the response headers you can find the id of the newly created resource:
 Example: Location: /api/v1/person/AAAACTUMDL2N4BTTSWWS6PQAAE 
 ```
