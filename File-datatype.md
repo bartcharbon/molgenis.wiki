@@ -1,4 +1,4 @@
-### How to upload a File into Molgenis v2015-07-28 (Example)
+### How to upload a file into Molgenis v2015-07-28 (Example)
 
 ### You will need:
 1. Meta data containing a column with this configuration:
