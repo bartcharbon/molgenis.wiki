@@ -6,7 +6,7 @@
     * [[REST API v1]]
     * [[REST API v2]]
     * [[R-project API v1]]
-    * [[File datatype]]
+    * [[File data type]]
   * Customization
     * [[Custom entity report]]
   * [[Javascript Expressions]]
