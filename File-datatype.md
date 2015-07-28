@@ -20,6 +20,6 @@ Upload this file: “molgenis-app/src/test/resources/file_datatype-test.xlsx”.
 The file is now uploaded.
 In the FileMeta entity you can find the metadata about the file.
 
-###  Notes:
+### FAQ:
 1.	It is also possible to upload a file via the Rest API.
 2.	Only the user that has uploaded a file can use it.
