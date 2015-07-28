@@ -4,7 +4,7 @@
 1. Meta data containing a column with this configuration:
     1. dataType --> "file"
     2. refEntity --> "FileMeta"
-  Example file: molgenis-app/src/test/resources/file_datatype-test.xlsx
+Example file: molgenis-app/src/test/resources/file_datatype-test.xlsx
 2. The file you would like to upload.
 
 ### How to upload the file datatype EMX model metadata. 
