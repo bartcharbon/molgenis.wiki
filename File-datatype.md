@@ -1,8 +1,8 @@
 How to upload a File into Molgenis v2015-07-28
 
 You will need:
-1.	molgenis-app/src/test/resources/file_datatype-test.xlsx
-2.	The file to upload.
+1. molgenis-app/src/test/resources/file_datatype-test.xlsx
+1. The file to upload.
 
 Check that you have the File entity in the data explorer. If not upload the relevant metadata.
 
