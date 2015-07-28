@@ -1,7 +1,10 @@
 ### How to upload a File into Molgenis v2015-07-28 (Example)
 
 ### You will need:
-1. Meta data with a column with data type (dataType) "file" en refEntity FileMeta. Example: molgenis-app/src/test/resources/file_datatype-test.xlsx
+1. Meta data containing a column with the configuration:
+    a. data type (dataType) "file"
+    b. refEntity FileMeta
+  Example file: molgenis-app/src/test/resources/file_datatype-test.xlsx
 2. The file to upload.
 
 ### How to upload the file datatype EMX model metadata. 
