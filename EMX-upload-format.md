@@ -127,7 +127,7 @@ Optional columns (can be omitted):
   * xref : cross reference to another entity; requires refEntity to be provided
   * mref : many-to-many relation to another entity; requires refEntity to be provided
   * compound : way to assemble complex entities from building blocks (will be shown as tree in user interface);   requires refEntity to be provided.
-  * file: [file documentation](https://github.com/molgenis/molgenis/wiki/File-datatype)
+  * file: [upload a file into Molgenis](https://github.com/molgenis/molgenis/wiki/File-datatype) requires refEntity FileMeta.
 * refEntity : used in combination with xref, mref or compound. Should refer to an entity.
 * nillable : whether the column may be left empty. Default: false
 * idAttribute : whether this field is the unique key for the entity. Default: false. Use 'AUTO' for auto generated (string) identifiers.
