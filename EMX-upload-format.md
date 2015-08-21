@@ -126,6 +126,7 @@ Optional columns (can be omitted):
   * datetime : date in yyyy-mm-dd hh:mm:ss
   * xref : cross reference to another entity; requires refEntity to be provided
   * mref : many-to-many relation to another entity; requires refEntity to be provided
+  * categorical_mref : many-to-many relation to another entity; requires refEntity to be provided. Forms will display a complete list of options.
   * compound : way to assemble complex entities from building blocks (will be shown as tree in user interface);   requires refEntity to be provided.
   * file: [create a column of the 'file' data type](https://github.com/molgenis/molgenis/wiki/File-datatype) requires refEntity FileMeta.
 * refEntity : used in combination with xref, mref or compound. Should refer to an entity.
@@ -141,7 +142,7 @@ Optional columns (can be omitted):
 * readOnly true/false to indicate a readOnly attribute
 * tags : ability to tag the data referring to the tags sections, described below
 * validationExpression : javascript validation expression that must return a bool. Must return true if valid and false if invalid. See for a syntax description the section [[Javascript Expressions]]
-* defaultValue: value that will be filled in in the forms when a new entity instance is created. Not yet supported for MREF and XREF values. For CATEGORICAL_MREF, should be a comma separated list of ids. For XREF should be an ID of the refentity. For BOOLEAN should be true or false. For DATETIME should be a string in the format YYYY-MM-DDTHH:mm:ssZZ. For DATE should be a string in the format YYYY-MM-DD.
+* defaultValue: value that will be filled in in the forms when a new entity instance is created. Not yet supported for mref and xref values. For categorical_mref, should be a comma separated list of ids. For xref should be the of the refEntity. For bool should be true or false. For datetime should be a string in the format YYYY-MM-DDTHH:mm:ssZZ. For date should be a string in the format YYYY-MM-DD.
 
 ## Wish list
 
