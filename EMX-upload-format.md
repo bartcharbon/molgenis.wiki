@@ -141,6 +141,7 @@ Optional columns (can be omitted):
 * readOnly true/false to indicate a readOnly attribute
 * tags : ability to tag the data referring to the tags sections, described below
 * validationExpression : javascript validation expression that must return a bool. Must return true if valid and false if invalid. See for a syntax description the section [[Javascript Expressions]]
+* defaultValue: value that will be filled in in the forms when a new entity instance is created. Not yet supported for MREF and XREF values. For CATEGORICAL_MREF, should be a comma separated list of ids. For XREF should be an ID of the refentity. For BOOLEAN should be true or false. For DATETIME should be a string in the format YYYY-MM-DDTHH:mm:ssZZ. For DATE should be a string in the format YYYY-MM-DD.
 
 ## Wish list
 
