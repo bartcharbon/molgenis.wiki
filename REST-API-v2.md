@@ -54,3 +54,89 @@ GET http://your.molgenis.url/api/v2/<entity_name>?q=attr0==val
 GET http://your.molgenis.url/api/v2/<entity_name>?q=attr0!=val
 GET http://your.molgenis.url/api/v2/<entity_name>?q=attr0!=val;q=attr1=ge=5
 ```
+
+#### W.I.P Create entities instances
+*Request*
+```
+POST http://your.molgenis.url/api/v2/person
+Content-Type: application/json
+
+{entities: [
+{
+    "age": "101",
+    "driverslicence": true
+},
+{
+    "age": "102",
+    "driverslicence": true
+}
+]}
+
+```
+*Response*
+```
+201 Created
+
+```
+Body
+```
+{resources: [
+    {
+        href: /api/v2/person/1
+    },
+    {
+        href: /api/v2/person/2
+    }
+]}
+
+In the response headers you can find the id of the newly created resource:
+Example: Location: /api/v2/person/?q=id=in=(1,2) 
+```
+#### W.I.P Update entities instances
+*Request*
+```
+PUT http://your.molgenis.url/api/v2/person
+Content-Type: application/json
+
+{entities: [
+{
+    "id": 1,
+    "age": "11",
+    "driverslicence": true
+},
+{
+    "id": 2,
+    "age": "12",
+    "driverslicence": true
+}
+]}
+
+```
+*Response*
+```
+204 No Content
+```
+
+#### W.I.P Update only one attribute value of entities instances 
+Context: if you only want to change one attribute without needing to provide all other attributes:
+
+*Request*
+```
+PUT http://your.molgenis.url/api/v2/person/age
+Content-Type: application/json
+
+{entities: [
+{
+    "id": 1,
+    "age": "1"
+},
+{
+    "id": 2,
+    "age": "2"
+}
+]}
+```
+*Response*
+```
+204 No Content
+```
