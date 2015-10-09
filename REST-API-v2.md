@@ -55,7 +55,7 @@ GET http://your.molgenis.url/api/v2/<entity_name>?q=attr0!=val
 GET http://your.molgenis.url/api/v2/<entity_name>?q=attr0!=val;q=attr1=ge=5
 ```
 
-#### W.I.P Create entities instances
+#### Create entities instances
 *Request*
 ```
 POST http://your.molgenis.url/api/v2/person
@@ -92,7 +92,7 @@ Body
 In the response headers you can find the id of the newly created resource:
 Example: Location: /api/v2/person/?q=id=in=(1,2) 
 ```
-#### W.I.P Update entities instances
+#### Update entities instances
 *Request*
 ```
 PUT http://your.molgenis.url/api/v2/person
@@ -117,7 +117,7 @@ Content-Type: application/json
 204 No Content
 ```
 
-#### W.I.P Update only one attribute value of entities instances 
+#### Update only one attribute value of entities instances 
 Context: if you only want to change one attribute without needing to provide all other attributes:
 
 *Request*
