@@ -98,7 +98,7 @@ Body
     }]
 }
 
-* href: "/api/v2/Person/2" returns an individual created resource
+* href: "/api/v2/Person/2" returns a created resource
 * location: /api/v2/person/?q=id=in=(1,2) returns all created resources
 ```
 #### Update entities instances
