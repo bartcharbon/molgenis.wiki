@@ -80,14 +80,6 @@ Content-Type: application/json
 ```
 Body
 ```
-{resources: [
-    {
-        href: /api/v2/person/1
-    },
-    {
-        href: /api/v2/person/2
-    }
-]}
 {
     location: "/api/v2/Person?q=id=in=("1","2")"
     resources: [{
