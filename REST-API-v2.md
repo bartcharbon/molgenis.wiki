@@ -88,9 +88,18 @@ Body
         href: /api/v2/person/2
     }
 ]}
+{
+    location: "/api/v2/Person?q=id=in=("1","2")"
+    resources: [{
+        href: "/api/v2/Person/1"
+    },
+    {
+        href: "/api/v2/Person/2"
+    }]
+}
 
-In the response headers you can find the id of the newly created resource:
-Example: Location: /api/v2/person/?q=id=in=(1,2) 
+* href: "/api/v2/Person/2" returns an individual created resource
+* location: /api/v2/person/?q=id=in=(1,2) returns all created resources
 ```
 #### Update entities instances
 *Request*
