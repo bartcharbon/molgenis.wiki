@@ -88,12 +88,12 @@ id <- molgenis.add(entity = "Person", firstName = "Piet", lastName = "Paulusma")
 ```
 
 #### ```molgenis.addAll(entity, rows)```
-Creates an new entity and returns the id.
+Creates new instances of an entity (i.e. adds new rows to the entity data table) and returns the ids.
 
 Parameter|Description|Required
 ---------|-----------|--------
 entity| The entity name of the entity to create|yes
-rows| data frame where each row represents an entity|yes
+rows| data frame where each row represents an entity instance|yes
 
 **Example**
 
@@ -102,7 +102,7 @@ firstName <- c("Piet", "Paulusma")
 lastName <- c("Klaas", "de Vries")
 df <- data.frame(firstName, lastName)
 
-molgenis.updateAll("Person", df)
+molgenis.addAll("Person", df)
 ```
 
 <br />
