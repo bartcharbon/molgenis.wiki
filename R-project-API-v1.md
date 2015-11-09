@@ -74,7 +74,7 @@ molgenis.get("celiacsprue", q = "(celiac_weight>=80;celiac_height<180),(celiac_g
 
 <br />
 #### ```molgenis.add(entity, ...)```
-Creates an new entity and returns the id.
+Creates a new instance of an entity (i.e. a new row of the entity data table) and returns the id.
 
 Parameter|Description|Required
 ---------|-----------|--------
