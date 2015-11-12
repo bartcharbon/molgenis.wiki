@@ -55,6 +55,19 @@ GET http://your.molgenis.url/api/v2/<entity_name>?q=attr0!=val
 GET http://your.molgenis.url/api/v2/<entity_name>?q=attr0!=val;q=attr1=ge=5
 ```
 
+### Entity collection: Aggregation
+Key | Type | Description
+--- | --- | ---
+*q* | Query string in RSQL | RSQL query to filter the entity collection response
+*aggs* | Aggregation query string in RSQL | Aggregation query to aggregate entities
+
+The aggregation query supports the RSQL selectors 'x', 'y' and 'distinct' and the RSQL operator '=='. The selector 'x' defines the first aggregation attribute name, 'y' defines the second aggregation attribute name, 'distinct' defines the distinct aggregation attribute name.
+```
+GET http://your.molgenis.url/api/v2/<entity_name>?aggs=x==attr0
+GET http://your.molgenis.url/api/v2/<entity_name>?aggs=x==attr0;y==attr1
+GET http://your.molgenis.url/api/v2/<entity_name>?aggs=x==attr0;y==attr1;distinct=attr2
+GET http://your.molgenis.url/api/v2/<entity_name>?aggs=x==attr0;y==attr1;distinct=attr2&q=attr4==val
+```
 #### Create entities instances
 *Request*
 ```
