@@ -1,4 +1,4 @@
-** this contents will be moved to [](http://github.com/molgenis/molgenis.org) **
+** this contents will be moved to [http://github.com/molgenis/molgenis.org] **
 
 
 The MOLGENIS R API client allows you to retrieve, create, update and delete entities from within the [R](http://r-project.org) environment.
