@@ -1,3 +1,7 @@
+** 
+this contents will be moved to http://github.com/molgenis/molgenis.org 
+**
+
 ### How to create a column of the 'file' data type v2015-07-28 (Example)
 
 ### You will need:
