@@ -1,3 +1,7 @@
+** 
+this contents will be moved to http://github.com/molgenis/molgenis.org 
+**
+
 # Entity report
 You can enable the display of entity reports in the data explorer by setting the runtime property `plugin.dataexplorer.rowClickable` to `true`.
 
