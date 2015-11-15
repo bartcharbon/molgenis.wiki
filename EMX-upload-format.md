@@ -1,4 +1,6 @@
-** this contents will be moved to http://molgenis.github.io **
+** 
+this contents will be moved to http://github.com/molgenis/molgenis.org 
+**
 
 ## Introduction
 
