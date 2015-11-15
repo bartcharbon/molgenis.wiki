@@ -1,3 +1,6 @@
+** this contents will be moved to http://molgenis.github.io **
+
+
 The MOLGENIS R API client allows you to retrieve, create, update and delete entities from within the [R](http://r-project.org) environment.
 
 Just add ```source("http://your.molgenis.url/molgenis.R")``` at the top of your script and you can connect to a MOLGENIS server. Typically the first thing you do is login and the last thing is logout.
