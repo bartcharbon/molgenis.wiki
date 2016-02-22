@@ -37,7 +37,7 @@ The href can be used to poll the status of the import by checking the status fie
 
 ## Example:
 
-    http://localhost:8080/plugin/importwizard/importByURL
+    https://molgenis01.gcc.rug.nl/plugin/importwizard/importByURL
     notify=false&entityName=demo&url=https://raw.githubusercontent.com/bartcharbon/molgenis/feature/importService/
     molgenis-app/src/test/resources/vcf/test.vcf
 
