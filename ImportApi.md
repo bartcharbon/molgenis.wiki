@@ -45,7 +45,8 @@ In case anything went wrong even before starting the importrun a **400 BAD REQUE
 Example:
 
     http://localhost:8080/plugin/importwizard/importByURL
-notify=false&entityName=demo&url=https://raw.githubusercontent.com/bartcharbon/molgenis/feature/importService/molgenis-app/src/test/resources/vcf/test.vcf
+    notify=false&entityName=demo&url=https://raw.githubusercontent.com/bartcharbon/molgenis/feature/importService/
+    molgenis-app/src/test/resources/vcf/test.vcf
 
 Response:
 
