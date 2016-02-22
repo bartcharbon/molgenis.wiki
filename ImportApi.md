@@ -1,0 +1,52 @@
+# Import API
+
+## Endpoints
+
+[SERVER URL]/api/plugin/importwizard/importFile/
+This endpoint can be used to import a file into MOLGENIS by providing the file by for example the use of a webform.
+
+### Required parameter:
+MultipartFile file
+
+[SERVER URL]/api/plugin/importwizard/importByUrl/
+This endpoint can be used to import a file into MOLGENIS by providing a URL to the file.
+
+### Required parameter:
+String url
+
+### optional parameters for both endpoints: 
+entityName: The name of the entity, this only has effect for VCF files (.vcf and .vcf.gz)
+	Default value is the filename.
+	
+action: the database action to import with, options are:
+	ADD: add records, error on duplicate records
+	ADD_UPDATE_EXISTING: add, update existing records
+	UPDATE: update records, throw an error if records are missing in the database
+	ADD_IGNORE_EXISTING: Adds new records, ignores existing records
+	
+Note that for VCF files only "add" is supported
+	
+Default value is "ADD".
+
+notify: Boolean value to indicate of success and failure should be reported to the user by email.
+	Default value is "false".	
+	
+## Response:
+The service responds with a statuscode **201 CREATED** if all went well, it also returns a href to the metadata of the importrun.
+The href can be used to poll the status of the import by checking the status field of the importrun, also the message field of the importrun entity gives some basic feedback on what was imported or what went wrong.
+
+In case anything went wrong even before starting the importrun a **400 BAD REQUEST** is returned.
+
+### Examples of such situations are:
+* Invalid action: [ILLEGAL VALUE] valid values: ADD, ADD_UPDATE_EXISTING, UPDATE, ADD_IGNORE_EXISTING
+* Update mode UPDATE is not supported, only ADD is supported for VCF
+* A repository with name NewEntity already exists
+
+Example:
+
+```http://localhost:8080/plugin/importwizard/importByURL?notify=false&entityName=demo&url=https://raw.githubusercontent.com/bartcharbon/molgenis/feature/importService/molgenis-app/src/test/resources/vcf/test.vcf```
+
+response:
+
+```200 CREATED
+/api/v2/ImportRun/[ImportRunID]```
