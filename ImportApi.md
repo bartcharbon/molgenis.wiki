@@ -49,7 +49,7 @@ Response:
 ## Exceptions:
 In case anything went wrong even before starting the importrun a **400 BAD REQUEST** is returned.
 
-#### Examples of such situations are:
+#### Examples of known exceptions are:
 * Invalid action: [ILLEGAL VALUE] valid values: ADD, ADD_UPDATE_EXISTING, UPDATE, ADD_IGNORE_EXISTING
 * Update mode UPDATE is not supported, only ADD is supported for VCF
 * A repository with name NewEntity already exists
