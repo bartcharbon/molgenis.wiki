@@ -35,14 +35,7 @@ notify: Boolean value to indicate of success and failure should be reported to t
 The service responds with a statuscode **201 CREATED** if all went well, it also returns a href to the metadata of the importrun.
 The href can be used to poll the status of the import by checking the status field of the importrun, also the message field of the importrun entity gives some basic feedback on what was imported or what went wrong.
 
-In case anything went wrong even before starting the importrun a **400 BAD REQUEST** is returned.
-
-### Examples of such situations are:
-* Invalid action: [ILLEGAL VALUE] valid values: ADD, ADD_UPDATE_EXISTING, UPDATE, ADD_IGNORE_EXISTING
-* Update mode UPDATE is not supported, only ADD is supported for VCF
-* A repository with name NewEntity already exists
-
-Example:
+## Example:
 
     http://localhost:8080/plugin/importwizard/importByURL
     notify=false&entityName=demo&url=https://raw.githubusercontent.com/bartcharbon/molgenis/feature/importService/
@@ -52,3 +45,11 @@ Response:
 
     200 CREATED
     /api/v2/ImportRun/[ImportRunID]
+
+## Exceptions:
+In case anything went wrong even before starting the importrun a **400 BAD REQUEST** is returned.
+
+### Examples of such situations are:
+* Invalid action: [ILLEGAL VALUE] valid values: ADD, ADD_UPDATE_EXISTING, UPDATE, ADD_IGNORE_EXISTING
+* Update mode UPDATE is not supported, only ADD is supported for VCF
+* A repository with name NewEntity already exists
