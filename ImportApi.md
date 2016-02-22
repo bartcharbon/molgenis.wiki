@@ -5,16 +5,16 @@
 [SERVER URL]/api/plugin/importwizard/importFile/
 This endpoint can be used to import a file into MOLGENIS by providing the file by for example the use of a webform.
 
-#### Required parameter:
+##### Required parameter:
 MultipartFile file
 
 [SERVER URL]/api/plugin/importwizard/importByUrl/
 This endpoint can be used to import a file into MOLGENIS by providing a URL to the file.
 
-#### Required parameter:
+##### Required parameter:
 String url
 
-### optional parameters for both endpoints: 
+##### optional parameters for both endpoints: 
 entityName: The name of the entity, this only has effect for VCF files (.vcf and .vcf.gz)
 	Default value is the filename.
 	
