@@ -2,13 +2,13 @@
 
 ## Endpoints
 
-[SERVER URL]/api/plugin/importwizard/service/importFile/
+[SERVER URL]/plugin/importwizard/service/importFile/
 This endpoint can be used to import a file into MOLGENIS by providing the file by for example the use of a webform.
 
 ##### Required parameter:
 MultipartFile file
 
-[SERVER URL]/api/plugin/importwizard/service/importByUrl/
+[SERVER URL]/plugin/importwizard/service/importByUrl/
 This endpoint can be used to import a file into MOLGENIS by providing a URL to the file.
 
 ##### Required parameter:
