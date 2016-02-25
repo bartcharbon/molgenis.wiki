@@ -40,8 +40,16 @@ The href can be used to poll the status of the import by checking the status fie
     https://molgenis01.gcc.rug.nl/plugin/importwizard/service/importByURL
     notify=false&entityName=demo&url=https://raw.githubusercontent.com/bartcharbon/molgenis/feature/importService/
     molgenis-app/src/test/resources/vcf/test.vcf
+#####Response:
 
-Response:
+    200 CREATED
+    /api/v2/ImportRun/[ImportRunID]
+
+### cURL example (https://curl.haxx.se):
+    curl -H "x-molgenis-token:[TOKEN]" -X POST -F"file=@path/to/file/test.vcf" -Faction=update -FentityName=newName 
+    -Fnotify=true http://[SERVER URL]/plugin/importwizard/importFile
+
+#####Response:
 
     200 CREATED
     /api/v2/ImportRun/[ImportRunID]
