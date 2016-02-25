@@ -32,7 +32,7 @@ notify: Boolean value to indicate of success and failure should be reported to t
 	Default value is "false".	
 	
 ## Response:
-The service responds with a statuscode **201 CREATED** if all went well, it also returns a href to the metadata of the importrun.
+The service responds with a statuscode **201 CREATED** if the preliminary checks went well and the import run has been started, it also returns a href to the metadata of the importrun.
 The href can be used to poll the status of the import by checking the status field of the importrun, also the message field of the importrun entity gives some basic feedback on what was imported or what went wrong.
 ##Examples
 ### importByURL Example:
@@ -43,7 +43,7 @@ The href can be used to poll the status of the import by checking the status fie
 
 #####Response:
 
-    200 CREATED
+    201 CREATED
     /api/v2/ImportRun/[ImportRunID]
 
 ### importFile example using cURL(https://curl.haxx.se):
@@ -52,7 +52,7 @@ The href can be used to poll the status of the import by checking the status fie
 
 #####Response:
 
-    200 CREATED
+    201 CREATED
     /api/v2/ImportRun/[ImportRunID]
 
 ## Exceptions:
