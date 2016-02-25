@@ -2,13 +2,13 @@
 
 ## Endpoints
 
-[SERVER URL]/plugin/importwizard/service/importFile/
+[SERVER URL]/plugin/importwizard/importFile/
 This endpoint can be used to import a file into MOLGENIS by providing the file by for example the use of a webform.
 
 ##### Required parameter:
 MultipartFile file
 
-[SERVER URL]/plugin/importwizard/service/importByUrl/
+[SERVER URL]/plugin/importwizard/importByUrl/
 This endpoint can be used to import a file into MOLGENIS by providing a URL to the file.
 
 ##### Required parameter:
@@ -37,7 +37,7 @@ The href can be used to poll the status of the import by checking the status fie
 ##Examples
 ### importByURL Example:
 
-    https://molgenis01.gcc.rug.nl/plugin/importwizard/service/importByURL
+    https://molgenis01.gcc.rug.nl/plugin/importwizard/importByURL
     notify=false&entityName=demo&url=https://raw.githubusercontent.com/bartcharbon/molgenis/feature/importService/
     molgenis-app/src/test/resources/vcf/test.vcf
 
@@ -48,7 +48,7 @@ The href can be used to poll the status of the import by checking the status fie
 
 ### importFile example using cURL(https://curl.haxx.se):
     curl -H "x-molgenis-token:[TOKEN]" -X POST -F"file=@path/to/file/test.vcf" -Faction=update -FentityName=newName 
-    -Fnotify=true http://[SERVER URL]/plugin/importwizard/service/importFile
+    -Fnotify=true http://[SERVER URL]/plugin/importwizard/importFile
 
 #####Response:
 
