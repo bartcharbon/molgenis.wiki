@@ -48,7 +48,7 @@ The href can be used to poll the status of the import by checking the status fie
 
 ### importFile example using cURL(https://curl.haxx.se):
     curl -H "x-molgenis-token:[TOKEN]" -X POST -F"file=@path/to/file/test.vcf" -Faction=update -FentityName=newName 
-    -Fnotify=true http://[SERVER URL]/plugin/importwizard/importFile
+    -Fnotify=true http://[SERVER URL]/plugin/importwizard/service/importFile
 
 #####Response:
 
