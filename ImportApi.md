@@ -34,19 +34,19 @@ notify: Boolean value to indicate of success and failure should be reported to t
 ## Response:
 The service responds with a statuscode **201 CREATED** if all went well, it also returns a href to the metadata of the importrun.
 The href can be used to poll the status of the import by checking the status field of the importrun, also the message field of the importrun entity gives some basic feedback on what was imported or what went wrong.
-
-## importByURL Example:
+##Examples
+### importByURL Example:
 
     https://molgenis01.gcc.rug.nl/plugin/importwizard/service/importByURL
     notify=false&entityName=demo&url=https://raw.githubusercontent.com/bartcharbon/molgenis/feature/importService/
     molgenis-app/src/test/resources/vcf/test.vcf
+
 #####Response:
 
     200 CREATED
     /api/v2/ImportRun/[ImportRunID]
 
-##Examples
-#### importFile example using cURL(https://curl.haxx.se):
+### importFile example using cURL(https://curl.haxx.se):
     curl -H "x-molgenis-token:[TOKEN]" -X POST -F"file=@path/to/file/test.vcf" -Faction=update -FentityName=newName 
     -Fnotify=true http://[SERVER URL]/plugin/importwizard/importFile
 
